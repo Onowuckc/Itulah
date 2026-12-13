@@ -1,29 +1,62 @@
+import localFont from "next/font/local";
 import "./globals.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import Providers from "@/components/Providers";
 import CartDrawer from "@/components/CartDrawer";
 
+const cormorant = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-garamond-normal.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cormorant-garamond-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const inter = localFont({
+  src: [
+    {
+      path: "./fonts/inter-variable.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#080c14",
+  themeColor: "#19332E",
 };
 
 export const metadata = {
   metadataBase: new URL("https://www.itulahng.com"),
   title: {
-    default: "Itulah Nigeria Limited | Wild Octopus Liqueur, Fragrance & Nutrition Solutions",
+    default: "Itulah Nigeria Limited | Diversified Nigerian Enterprise Since 1989",
     template: "%s | Itulah Nigeria Limited",
   },
-  description: "Itulah Nigeria Limited provides Wild Octopus Liqueur, fine fragrances, body sprays, and PULS Nutrition supplements across Nigeria since 1989.",
+  description:
+    "Established in 1989, Itulah Nigeria Limited is a diversified Nigerian enterprise committed to quality across beverages & spirits, flavours & fragrances, and active nutrition.",
   keywords: [
-    "Wild Octopus Liqueur",
     "Itulah Nigeria Limited",
-    "Fragrance products Nigeria",
-    "PULS Nutrition Nigeria",
+    "Mikraid Beverages",
+    "Wild Octopus Hibiscus Liqueur",
     "Country Pride Gin",
-    "Spiced Whiskey Nigeria"
+    "Country Pride Whiskey",
+    "Fragrance Distribution Nigeria",
+    "PULS Nutrition Nigeria",
+    "Nigerian Diversified Enterprise",
   ],
   authors: [{ name: "Itulah Nigeria Limited" }],
   creator: "Itulah Nigeria Limited",
@@ -34,32 +67,34 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
     type: "website",
     locale: "en_NG",
     url: "https://www.itulahng.com",
-    title: "Itulah Nigeria Limited | Wild Octopus Liqueur & Fine Fragrances",
-    description: "Delivering premium alcoholic beverages like Wild Octopus Liqueur, fine fragrances, and nutrition supplements since 1989.",
+    title: "Itulah Nigeria Limited | Building a Legacy. Creating Lasting Value.",
+    description:
+      "A diversified Nigerian enterprise established in 1989, delivering premium beverages, fine fragrances & flavours, and active nutrition across Nigeria.",
     siteName: "Itulah Nigeria Limited",
     images: [
       {
-        url: "/img/wildOctopus1.jpeg",
+        url: "/img/beverages/catalogue_cover.png",
         width: 1200,
-        height: 630,
-        alt: "Wild Octopus Liqueur - Itulah Nigeria Limited",
+        height: 675,
+        alt: "Itulah Nigeria Limited — Corporate & Brand Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Itulah Nigeria Limited | Wild Octopus Liqueur & Fine Fragrances",
-    description: "Nigeria's trusted enterprise for Wild Octopus Liqueur, fine fragrances, and nutrition supplements.",
-    images: ["/img/wildOctopus1.jpeg"],
+    title: "Itulah Nigeria Limited | Diversified Nigerian Enterprise Since 1989",
+    description:
+      "A diversified Nigerian enterprise committed to quality, innovation and enduring business relationships.",
+    images: ["/img/beverages/catalogue_cover.png"],
   },
   alternates: {
     canonical: "https://www.itulahng.com",
@@ -75,54 +110,53 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  // Schema.org Structured Data for Google Rich Snippets
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
         "@id": "https://www.itulahng.com/#organization",
-        "name": "Itulah Nigeria Limited",
-        "url": "https://www.itulahng.com",
-        "logo": "https://www.itulahng.com/img/logo.png",
-        "foundingDate": "1989-01-01",
-        "description": "Leading Nigerian enterprise specializing in Wild Octopus Liqueur distribution, fine fragrances, and PULS nutrition supplements.",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+234-807-963-5408",
-          "contactType": "customer service",
-          "areaServed": "NG",
-          "availableLanguage": "English"
-        }
-      },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://www.itulahng.com/#localbusiness",
-        "name": "Itulah Nigeria Limited",
-        "image": "https://www.itulahng.com/img/wildOctopus1.jpeg",
-        "address": {
+        name: "Itulah Nigeria Limited",
+        url: "https://www.itulahng.com",
+        logo: "https://www.itulahng.com/img/logo.png",
+        foundingDate: "1989-01-01",
+        description:
+          "Diversified Nigerian enterprise established on 1st January, 1989, operating across beverages & spirits, flavours & fragrances, and sports nutrition distribution.",
+        address: {
           "@type": "PostalAddress",
-          "streetAddress": "Plot 4 block 11 prince adesoji ajose street ogudu phase 2",
-          "addressLocality": "Lagos",
-          "addressCountry": "NG"
+          streetAddress: "Plot 4, Block 11, Prince Adesoji Ajose Street, Ogudu Phase 2",
+          addressLocality: "Lagos",
+          addressCountry: "NG",
         },
-        "priceRange": "₦₦₦",
-        "telephone": "+234-807-963-5408"
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+234-807-963-5408",
+          email: "Info@itulahng.com",
+          contactType: "customer service",
+          areaServed: "NG",
+          availableLanguage: "English",
+        },
+        sameAs: [
+          "https://instagram.com/mikraidng",
+          "https://instagram.com/wildoctopus_mikraid",
+          "https://instagram.com/countrypride_mikraid",
+          "https://instagram.com/Pulsnutrition_nigeria",
+        ],
       },
       {
         "@type": "WebSite",
         "@id": "https://www.itulahng.com/#website",
-        "url": "https://www.itulahng.com",
-        "name": "Itulah Nigeria Limited",
-        "publisher": {
-          "@id": "https://www.itulahng.com/#organization"
-        }
-      }
-    ]
+        url: "https://www.itulahng.com",
+        name: "Itulah Nigeria Limited",
+        publisher: {
+          "@id": "https://www.itulahng.com/#organization",
+        },
+      },
+    ],
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -130,6 +164,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Providers>
           <LayoutWrapper>{children}</LayoutWrapper>
           <CartDrawer />
@@ -138,4 +175,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-

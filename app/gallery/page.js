@@ -1,241 +1,299 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import PageHeader from '@/components/ui/PageHeader';
+import Container from '@/components/ui/Container';
 import styles from './page.module.css';
 
+const GALLERY_ITEMS = [
+  {
+    id: 1,
+    title: 'Mikraid Beverage Catalogue (Oct 2026)',
+    category: 'Beverages & Spirits',
+    description: 'Complete 5-SKU curated spirits and hibiscus liqueur portfolio distributed by Itulah Nigeria Limited.',
+    image: '/img/beverages/catalogue_cover.png',
+    contain: false,
+    brochure: '/brochure_beverages.pdf',
+  },
+  {
+    id: 2,
+    title: 'Wild Octopus Hibiscus Liqueur (250 ml)',
+    category: 'Beverages & Spirits',
+    description: 'SKU #001 — 12 × 250 ml per carton. Hibiscus-infused herbal liqueur bottled for vibrant hospitality and retail service.',
+    image: '/img/sku_001_wild_octopus_250ml_clean.png',
+    contain: true,
+    brochure: '/brochure_beverages.pdf',
+  },
+  {
+    id: 3,
+    title: 'Wild Octopus Hibiscus Liqueur (750 ml)',
+    category: 'Beverages & Spirits',
+    description: 'SKU #002 — 6 × 750 ml per carton. Signature 750 ml presentation for celebration, events, and premium nightlife.',
+    image: '/img/sku_002_wild_octopus_750ml_clean.png',
+    contain: true,
+    brochure: '/brochure_beverages.pdf',
+  },
+  {
+    id: 4,
+    title: 'Country Pride Gin (750 ml)',
+    category: 'Beverages & Spirits',
+    description: 'SKU #003 — 6 × 750 ml per carton. Refined botanical gin suited for classic cocktails or neat service.',
+    image: '/img/sku_003_country_pride_gin_clean.png',
+    contain: true,
+    brochure: '/brochure_beverages.pdf',
+  },
+  {
+    id: 5,
+    title: 'Country Pride Whiskey (750 ml)',
+    category: 'Beverages & Spirits',
+    description: 'SKU #004 — 6 × 750 ml per carton. Rich barrel-aged character with notes of oak, vanilla, and dark honey.',
+    image: '/img/sku_004_country_pride_whiskey_clean.png',
+    contain: true,
+    brochure: '/brochure_beverages.pdf',
+  },
+  {
+    id: 6,
+    title: 'Country Pride Whiskey Cinnamon (750 ml)',
+    category: 'Beverages & Spirits',
+    description: 'SKU #005 — 6 × 750 ml per carton. Warm spiced cinnamon-infused whiskey delivering a smooth aromatic finish.',
+    image: '/img/sku_005_country_pride_whiskey_cinnamon_clean.png',
+    contain: true,
+    brochure: '/brochure_beverages.pdf',
+  },
+  {
+    id: 7,
+    title: 'Frais Collections — Studio Presentation',
+    category: 'Fragrances & Flavours',
+    description: 'Frais 100 ml perfume body spray crafted for refreshing long-lasting everyday fragrance.',
+    image: '/img/fragrance7.jpeg',
+    contain: false,
+  },
+  {
+    id: 8,
+    title: 'Wendie Collections — Studio Presentation',
+    category: 'Fragrances & Flavours',
+    description: 'Wendie 100 ml signature perfume body spray distributed across major supermarkets and retail channels.',
+    image: '/img/fragrance11.jpeg',
+    contain: false,
+  },
+  {
+    id: 9,
+    title: 'Wendie Collections — Retail Carton & Sprays',
+    category: 'Fragrances & Flavours',
+    description: 'Retail counter box and 100 ml canisters from the Wendie perfume body spray line.',
+    image: '/img/Fragrance2.jpeg',
+    contain: false,
+  },
+  {
+    id: 10,
+    title: 'Frais Collections — Retail Carton & Sprays',
+    category: 'Fragrances & Flavours',
+    description: 'Retail pack presentation for the Frais 100 ml body spray line.',
+    image: '/img/fragrance12.jpeg',
+    contain: false,
+  },
+  {
+    id: 11,
+    title: 'Wendie Botanical Trio Presentation',
+    category: 'Fragrances & Flavours',
+    description: 'Botanical styling showcasing the Wendie 100 ml fragrance collection.',
+    image: '/img/fragrance10.jpeg',
+    contain: false,
+  },
+  {
+    id: 12,
+    title: 'Frais Aquatic Fragrance Presentation',
+    category: 'Fragrances & Flavours',
+    description: 'Crisp aquatic identity for the Frais 100 ml perfume body spray.',
+    image: '/img/fragrance4.jpeg',
+    contain: false,
+  },
+  {
+    id: 13,
+    title: 'PULS Sports & Active Nutrition Line',
+    category: 'Active Nutrition',
+    description: 'PULS Whey Protein Complex (600 g & 2 kg), Mass High Protein Muscle Gainer (4 kg), and Pre-Workout Lemon (300 g).',
+    image: '/img/Nutrition.png',
+    contain: true,
+  },
+];
+
+const CATEGORIES = ['All', 'Beverages & Spirits', 'Fragrances & Flavours', 'Active Nutrition'];
+
 export default function GalleryPage() {
-  const [activeImage, setActiveImage] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
-  const galleryItems = [
-    {
-      id: 1,
-      title: 'Wild Octopus Hibiscus Liqueur (250 ml)',
-      category: 'Beverages',
-      description: 'The iconic 250ml bottle design and signature botanical blend of Wild Octopus Hibiscus Liqueur (12 x 250ml per carton).',
-      image: '/img/sku_001_wild_octopus_250ml_clean.png',
-      brochure: '/brochure_beverages.pdf'
-    },
-    {
-      id: 2,
-      title: 'Wild Octopus Hibiscus Liqueur (750 ml)',
-      category: 'Beverages',
-      description: 'Premium 750ml hibiscus-infused liqueur crafted for celebration, events, and luxury nightlife (6 x 750ml per carton).',
-      image: '/img/sku_002_wild_octopus_750ml_clean.png',
-      brochure: '/brochure_beverages.pdf'
-    },
-    {
-      id: 3,
-      title: 'Country Pride Gin (750 ml)',
-      category: 'Beverages',
-      description: 'Clean botanical notes and crisp finish, perfect for classic cocktails or neat service (6 x 750ml per carton).',
-      image: '/img/sku_003_country_pride_gin_clean.png',
-      brochure: '/brochure_beverages.pdf'
-    },
-    {
-      id: 4,
-      title: 'Aromatic Fragrance Oil Collection (N° 1)',
-      category: 'Fragrances & Flavours',
-      description: 'Pure essential oil formulation imported from premier international perfume houses.',
-      image: '/img/fragrance1.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 5,
-      title: 'Fine Fragrance Essence Blend (N° 2)',
-      category: 'Fragrances & Flavours',
-      description: 'High-concentration aromatic oils tailored for cosmetics, soaps, and luxury perfumery.',
-      image: '/img/Fragrance2.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 6,
-      title: 'Royal Velvet Floral Fragrance (N° 3)',
-      category: 'Fragrances & Flavours',
-      description: 'Deep floral tones featuring jasmine, rose, and amber base accords for fine beauty products.',
-      image: '/img/Fragrance3.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 7,
-      title: 'Citrus & Botanical Flavour Oil (N° 4)',
-      category: 'Fragrances & Flavours',
-      description: 'Vibrant zesty citrus notes designed for beverages, confectionery, and personal care lines.',
-      image: '/img/fragrance4.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 8,
-      title: 'Exotic Amber & Spice Essence (N° 5)',
-      category: 'Fragrances & Flavours',
-      description: 'Rich oriental spicy fragrance profile crafted for luxury unisex body sprays and candles.',
-      image: '/img/fragrance5.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 9,
-      title: 'Oceanic Breeze Eau De Parfum Oils (N° 6)',
-      category: 'Fragrances & Flavours',
-      description: 'Crisp aquatic fragrance notes bringing long-lasting freshness to personal care products.',
-      image: '/img/Fragrance6.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 10,
-      title: 'Golden Vanilla & Sandalwood Oil (N° 7)',
-      category: 'Fragrances & Flavours',
-      description: 'Smooth gourmand fragrance notes blending sweet vanilla bean with warm mysore sandalwood.',
-      image: '/img/fragrance7.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 11,
-      title: 'Pure Botanical Extract Concentrate (N° 8)',
-      category: 'Fragrances & Flavours',
-      description: '100% pure organic aromatic extracts for premium healthcare and aromatherapy applications.',
-      image: '/img/fragrance8.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 12,
-      title: 'Midnight Musk Fine Perfumery (N° 9)',
-      category: 'Fragrances & Flavours',
-      description: 'Sensual musk notes for high-end designer fragrances and premium body spray manufacturing.',
-      image: '/img/fragrance9.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 13,
-      title: 'Tropical Fruit Essence Extract (N° 10)',
-      category: 'Fragrances & Flavours',
-      description: 'Lush tropical flavour oil accords created for food & beverage flavoring solutions.',
-      image: '/img/fragrance10.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 14,
-      title: 'Fresh Herbal & Green Tea Notes (N° 11)',
-      category: 'Fragrances & Flavours',
-      description: 'Revitalizing green leaf scent profile for spa lines and premium hotel amenities.',
-      image: '/img/fragrance11.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 15,
-      title: 'Luxury Cedarwood & Leather Oil (N° 12)',
-      category: 'Fragrances & Flavours',
-      description: 'Sophisticated woody leather accords for premium men’s grooming and prestige fragrances.',
-      image: '/img/fragrance12.jpeg',
-      brochure: '/brochures/Fragrances_Flavours_Distribution.pdf'
-    },
-    {
-      id: 16,
-      title: 'Country Pride Whiskey (750 ml)',
-      category: 'Beverages',
-      description: 'Classic barrel-aged whiskey with rich oak and caramel notes (6 x 750ml per carton).',
-      image: '/img/sku_004_country_pride_whiskey_clean.png',
-      brochure: '/brochure_beverages.pdf'
-    },
-    {
-      id: 17,
-      title: 'Country Pride Whiskey Cinnamon (750 ml)',
-      category: 'Beverages',
-      description: 'Fiery, spiced cinnamon whiskey delivering an unforgettable smooth warmth (6 x 750ml per carton).',
-      image: '/img/sku_005_country_pride_whiskey_cinnamon_clean.png',
-      brochure: '/brochure_beverages.pdf'
-    },
-    {
-      id: 21,
-      title: 'Wendie & Frais Body Sprays',
-      category: 'Fragrances & Flavours',
-      description: 'Personal body spray lines distributed directly across major supermarkets and outlets.',
-      image: '/img/bodySpray.png',
-      brochure: '/brochures/Body_Sprays_Retail.pdf'
-    },
-    {
-      id: 22,
-      title: 'PULS Sports Nutrition',
-      category: 'Consumer Goods',
-      description: 'Whey protein isolates, workout supplement packs, and brand shakers for athletes.',
-      image: '/img/Nutrition.png',
-      brochure: '/brochures/PULS_Nutrition_Nigeria.pdf'
-    }
-  ];
+  const visibleItems =
+    activeCategory === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
-  // Helper to handle download of a mock PDF
-  const handleDownload = (e, item) => {
-    e.stopPropagation();
-    // In a real application, this triggers download. 
-    // Here we will generate a download of a dynamic small text file named after the PDF to simulate the brochure delivery!
-    const content = `Itulah Nigeria Limited Brochure\n\nTitle: ${item.title}\nCategory: ${item.category}\nDescription: ${item.description}\n\nFor more details, contact Info@itulahng.com or call +234 807 963 5408, +234 812 449 1283.`;
-    const blob = new Blob([content], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = item.brochure.split('/').pop().replace('.pdf', '_brochure.txt');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
+  const activeItem = selectedIndex !== null ? visibleItems[selectedIndex] : null;
+
+  const handleNext = useCallback(() => {
+    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % visibleItems.length));
+  }, [visibleItems.length]);
+
+  const handlePrev = useCallback(() => {
+    setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + visibleItems.length) % visibleItems.length));
+  }, [visibleItems.length]);
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedIndex(null);
+      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') handlePrev();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedIndex, handleNext, handlePrev]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.titleSection}>
-        <h1 className={styles.title}>Visual Gallery</h1>
-        <p className={styles.subtitle}>Explore our products and download our corporate brochures</p>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Visual Archive"
+        title="Corporate &amp; Brand Gallery"
+        subtitle="Curated photography across our beverage catalogue, fine fragrance lines, and active nutrition portfolio."
+        breadcrumbLabel="Gallery"
+      />
 
-      <div className={styles.categoryGrid}>
-        {galleryItems.map((item) => (
-          <div key={item.id} className={styles.card}>
-            <div className={styles.imageWrapper} onClick={() => setActiveImage(item)} style={{ padding: '15px', backgroundColor: 'rgba(255, 255, 255, 0.45)' }}>
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 350px"
-                className={styles.cardBg}
-                style={{ objectFit: 'contain', padding: '15px' }}
-              />
-            </div>
-            <div className={styles.cardBody}>
-              <span style={{ fontSize: '11px', fontWeight: '600', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: '6px', letterSpacing: '1px' }}>
-                {item.category}
-              </span>
-              <h3 className={styles.cardTitle}>{item.title}</h3>
-              <p className={styles.cardDesc}>{item.description}</p>
-              <div className={styles.btnGroup}>
-                <button className={styles.previewBtn} onClick={() => setActiveImage(item)}>
-                  Zoom View
+      <section className={styles.section}>
+        <Container>
+          <div className={styles.filterBar}>
+            <div className={styles.filterTabs} role="tablist" aria-label="Filter gallery by division">
+              {CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === category}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setSelectedIndex(null);
+                  }}
+                  className={`${styles.filterBtn} ${activeCategory === category ? styles.activeFilter : ''}`}
+                >
+                  {category}
                 </button>
-                <button className={styles.downloadBtn} onClick={(e) => handleDownload(e, item)}>
-                  Brochure (PDF)
-                </button>
-              </div>
+              ))}
             </div>
+            <span className={styles.countLabel}>
+              Showing {visibleItems.length} {visibleItems.length === 1 ? 'item' : 'items'}
+            </span>
           </div>
-        ))}
-      </div>
 
-      {/* Lightbox Modal */}
-      {activeImage && (
-        <div className={styles.modal} onClick={() => setActiveImage(null)}>
-          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <button className={styles.closeBtn} onClick={() => setActiveImage(null)}>
+          <div className={styles.grid}>
+            {visibleItems.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                className={styles.card}
+                onClick={() => setSelectedIndex(idx)}
+                aria-label={`View ${item.title} in lightbox`}
+              >
+                <div className={styles.imageFrame}>
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                    style={{
+                      objectFit: item.contain ? 'contain' : 'cover',
+                      padding: item.contain ? '20px' : '0',
+                    }}
+                  />
+                </div>
+                <div className={styles.cardBody}>
+                  <span className={styles.cardCat}>{item.category}</span>
+                  <h2 className={styles.cardTitle}>{item.title}</h2>
+                  <p className={styles.cardDesc}>{item.description}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {activeItem && (
+        <div
+          className={styles.lightboxOverlay}
+          onClick={() => setSelectedIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeItem.title}
+        >
+          <div className={styles.lightboxDialog} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.closeBtn}
+              onClick={() => setSelectedIndex(null)}
+              aria-label="Close lightbox"
+            >
               &times;
             </button>
-            <div style={{ position: 'relative', width: '80vw', height: '70vh', maxWidth: '900px' }}>
+
+            <div className={styles.lightboxVisual}>
               <Image
-                src={activeImage.image}
-                alt={activeImage.title}
+                src={activeItem.image}
+                alt={activeItem.title}
                 fill
-                className={styles.modalImage}
-                style={{ objectFit: 'contain' }}
+                sizes="(max-width: 820px) 100vw, 55vw"
+                style={{
+                  objectFit: activeItem.contain ? 'contain' : 'cover',
+                  padding: activeItem.contain ? '28px' : '0',
+                }}
+                priority
               />
             </div>
-            <div className={styles.caption}>
-              {activeImage.title} ({activeImage.category})
+
+            <div className={styles.lightboxInfo}>
+              <div className={styles.lightboxTop}>
+                <span className="eyebrow">{activeItem.category}</span>
+                <h3 className={styles.lightboxTitle}>{activeItem.title}</h3>
+                <p className={styles.lightboxDesc}>{activeItem.description}</p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '10px' }}>
+                  <Link
+                    href={`/quote?product=${encodeURIComponent(activeItem.title)}`}
+                    className={styles.navBtn}
+                    style={{ backgroundColor: 'var(--color-forest)', color: 'var(--color-ivory)', borderColor: 'var(--color-forest)' }}
+                  >
+                    Enquire About Item
+                  </Link>
+                  {activeItem.brochure && (
+                    <a
+                      href={activeItem.brochure}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.navBtn}
+                    >
+                      Catalogue PDF
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className={styles.lightboxControls}>
+                <span className={styles.countLabel}>
+                  {selectedIndex + 1} / {visibleItems.length}
+                </span>
+                <div className={styles.navGroup}>
+                  <button type="button" onClick={handlePrev} className={styles.navBtn}>
+                    &larr; Prev
+                  </button>
+                  <button type="button" onClick={handleNext} className={styles.navBtn}>
+                    Next &rarr;
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>

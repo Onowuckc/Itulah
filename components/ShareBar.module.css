@@ -1,0 +1,47 @@
+.shareBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 24px;
+  margin-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-right: 6px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  min-height: 40px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-forest);
+  background-color: var(--color-alabaster);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.action:hover {
+  border-color: var(--color-forest);
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.copied {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}

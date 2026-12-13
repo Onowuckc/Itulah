@@ -1,58 +1,78 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import styles from './page.module.css';
+
+function getProductCategory(prodName) {
+  const name = prodName.toLowerCase();
+  if (
+    name.includes('octopus') ||
+    name.includes('liqueur') ||
+    name.includes('whiskey') ||
+    name.includes('gin') ||
+    name.includes('beverage') ||
+    name.includes('mikraid')
+  ) {
+    return 'Beverages & Spirits';
+  }
+  if (
+    name.includes('fragrance') ||
+    name.includes('spray') ||
+    name.includes('perfume') ||
+    name.includes('frais') ||
+    name.includes('wendie') ||
+    name.includes('aroma') ||
+    name.includes('flavour')
+  ) {
+    return 'Fragrances & Personal Care';
+  }
+  if (
+    name.includes('puls') ||
+    name.includes('supplement') ||
+    name.includes('shaker') ||
+    name.includes('water bottle') ||
+    name.includes('nutrition')
+  ) {
+    return 'PULS Nutrition';
+  }
+  return 'General Enquiry';
+}
 
 export default function QuoteForm() {
   const searchParams = useSearchParams();
   const initialProduct = searchParams.get('product');
 
-  const [formData, setFormData] = useState({
+  const [syncedProduct, setSyncedProduct] = useState(initialProduct);
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
     phone: '',
-    productType: 'Beverages & Spirits',
-    subject: '',
-    message: ''
-  });
+    productType: initialProduct ? getProductCategory(initialProduct) : 'Beverages & Spirits',
+    subject: initialProduct ? `Quotation Request: ${initialProduct}` : '',
+    message: initialProduct
+      ? `Hello, I would like to request a commercial quotation and availability details for: ${initialProduct}.`
+      : '',
+  }));
 
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
 
-  // Update subject if product parameter is passed from product listing
-  useEffect(() => {
+  if (initialProduct !== syncedProduct) {
+    setSyncedProduct(initialProduct);
     if (initialProduct) {
       setFormData((prev) => ({
         ...prev,
         productType: getProductCategory(initialProduct),
-        subject: `Enquiry about: ${initialProduct}`,
-        message: `Hello, I would like to request a quote / detailed information regarding: ${initialProduct}.`
+        subject: `Quotation Request: ${initialProduct}`,
+        message: `Hello, I would like to request a commercial quotation and availability details for: ${initialProduct}.`,
       }));
     }
-  }, [initialProduct]);
-
-  // Helper to map product title to category option
-  const getProductCategory = (prodName) => {
-    const name = prodName.toLowerCase();
-    if (name.includes('octopus') || name.includes('liqueur') || name.includes('whiskey') || name.includes('gin') || name.includes('beverage')) {
-      return 'Beverages & Spirits';
-    }
-    if (name.includes('fragrance') || name.includes('spray') || name.includes('perfume') || name.includes('frais') || name.includes('wendie') || name.includes('aroma')) {
-      return 'Fragrances & Personal Care';
-    }
-    if (name.includes('puls') || name.includes('supplement') || name.includes('shaker') || name.includes('water bottle') || name.includes('nutrition')) {
-      return 'PULS Nutrition';
-    }
-    if (name.includes('zykon') || name.includes('diversey') || name.includes('cleaning') || name.includes('detergent')) {
-      return 'Cleaning & Industrial Solutions';
-    }
-    return 'General Enquiry';
-  };
+  }
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleFileChange = (e) => {
@@ -63,31 +83,47 @@ export default function QuoteForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setStatus({ type: '', message: '' });
+
+    const cleanName = formData.name.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanMessage = formData.message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanMessage) {
+      setStatus({ type: 'error', message: 'Please complete all required fields.' });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanEmail)) {
+      setStatus({ type: 'error', message: 'Please enter a valid email address.' });
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const data = new FormData();
-      data.append('name', formData.name);
-      data.append('email', formData.email);
-      data.append('phone', formData.phone);
+      data.append('name', cleanName);
+      data.append('email', cleanEmail);
+      data.append('phone', formData.phone.trim());
       data.append('productType', formData.productType);
-      data.append('subject', formData.subject);
-      data.append('message', formData.message);
+      data.append('subject', formData.subject.trim() || `Quotation Request: ${formData.productType}`);
+      data.append('message', cleanMessage);
       if (file) {
         data.append('file', file);
       }
 
       const res = await fetch('/api/enquiry', {
         method: 'POST',
-        body: data // Use multi-part form data to upload the attachment file
+        body: data,
       });
 
       const result = await res.json();
       if (res.ok) {
         setStatus({
           type: 'success',
-          message: 'Thank you! Your quote request / enquiry has been submitted. We will review your requirements and respond shortly.'
+          message: 'Thank you. Your quotation request has been logged and forwarded to our commercial team.',
         });
         setFormData({
           name: '',
@@ -95,20 +131,20 @@ export default function QuoteForm() {
           phone: '',
           productType: 'Beverages & Spirits',
           subject: '',
-          message: ''
+          message: '',
         });
         setFile(null);
       } else {
         setStatus({
           type: 'error',
-          message: result.error || 'Failed to submit quote. Please try again.'
+          message: result.error || 'Failed to submit quotation request. Please try again.',
         });
       }
     } catch (err) {
       console.error(err);
       setStatus({
         type: 'error',
-        message: 'Could not connect to the server. Please verify your connection.'
+        message: 'Could not connect to the server. Please verify your connection.',
       });
     } finally {
       setLoading(false);
@@ -117,20 +153,26 @@ export default function QuoteForm() {
 
   return (
     <div className={styles.formBlock}>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         {status.type === 'success' && (
-          <div className={styles.successMessage}>{status.message}</div>
+          <div className={styles.successMessage} role="status">
+            {status.message}
+          </div>
         )}
         {status.type === 'error' && (
-          <div className={styles.errorMessage}>{status.message}</div>
+          <div className={styles.errorMessage} role="alert">
+            {status.message}
+          </div>
         )}
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label className={styles.label} htmlFor="name">Your Name / Company</label>
+            <label className={styles.label} htmlFor="quote-name">
+              Your Name / Organization *
+            </label>
             <input
               type="text"
-              id="name"
+              id="quote-name"
               name="name"
               className={styles.input}
               required
@@ -138,11 +180,14 @@ export default function QuoteForm() {
               onChange={handleChange}
             />
           </div>
+
           <div className={styles.formGroup}>
-            <label className={styles.label} htmlFor="email">Email Address</label>
+            <label className={styles.label} htmlFor="quote-email">
+              Email Address *
+            </label>
             <input
               type="email"
-              id="email"
+              id="quote-email"
               name="email"
               className={styles.input}
               required
@@ -154,86 +199,90 @@ export default function QuoteForm() {
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label className={styles.label} htmlFor="phone">Phone Number</label>
+            <label className={styles.label} htmlFor="quote-phone">
+              Telephone
+            </label>
             <input
               type="tel"
-              id="phone"
+              id="quote-phone"
               name="phone"
               className={styles.input}
-              required
               value={formData.phone}
               onChange={handleChange}
             />
           </div>
+
           <div className={styles.formGroup}>
-            <label className={styles.label} htmlFor="productType">Interest Department</label>
+            <label className={styles.label} htmlFor="quote-type">
+              Business Division
+            </label>
             <select
-              id="productType"
+              id="quote-type"
               name="productType"
               className={styles.select}
               value={formData.productType}
               onChange={handleChange}
             >
-              <option value="Beverages & Spirits">Beverages & Spirits</option>
-              <option value="Fragrances & Personal Care">Fragrances & Personal Care</option>
-              <option value="PULS Nutrition">PULS Nutrition</option>
-              <option value="General Enquiry">General Enquiry</option>
+              <option value="Beverages & Spirits">Beverages &amp; Spirits (Mikraid)</option>
+              <option value="Fragrances & Personal Care">Flavours &amp; Fragrances</option>
+              <option value="PULS Nutrition">Sports &amp; Active Nutrition (PULS)</option>
+              <option value="General Enquiry">General Commercial Enquiry</option>
             </select>
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label className={styles.label} htmlFor="subject">Subject</label>
+          <label className={styles.label} htmlFor="quote-subject">
+            Subject / Reference *
+          </label>
           <input
             type="text"
-            id="subject"
+            id="quote-subject"
             name="subject"
             className={styles.input}
             required
-            placeholder="e.g. Bulk Wild Octopus Liqueur order"
             value={formData.subject}
             onChange={handleChange}
+            placeholder="e.g. Wholesale allocation inquiry for Wild Octopus Hibiscus Liqueur"
           />
         </div>
 
         <div className={styles.formGroup}>
-          <label className={styles.label} htmlFor="message">Requirement Details / Enquiry Message</label>
+          <label className={styles.label} htmlFor="quote-message">
+            Requirements &amp; Quantities *
+          </label>
           <textarea
-            id="message"
+            id="quote-message"
             name="message"
             className={styles.textarea}
             required
-            placeholder="Please detail your project specifications, quantity needed, or context..."
             value={formData.message}
             onChange={handleChange}
+            placeholder="Specify SKU quantities, delivery location, or formulation requirements..."
           />
         </div>
 
-        {/* File Attachment Upload */}
         <div className={styles.formGroup}>
-          <label className={styles.label}>Upload Technical Drawings / Documents (Optional)</label>
-          <div className={styles.fileInputWrapper}>
-            <span className={styles.uploadIcon}>
-              <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" width="28" height="28" style={{ margin: '0 auto' }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-              </svg>
-            </span>
-            <p className={styles.uploadText}>
-              Click to select drawing, floor plan or PDF list
-            </p>
+          <label className={styles.label} htmlFor="quote-file">
+            Supporting Specification or Order Sheet (Optional)
+          </label>
+          <div className={styles.fileDropArea}>
             <input
               type="file"
-              name="file"
-              className={styles.hiddenFileInput}
+              id="quote-file"
               onChange={handleFileChange}
-              accept=".pdf,.png,.jpg,.jpeg,.dwg,.doc,.docx"
+              className={styles.fileInput}
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
             />
-            {file && <div className={styles.fileName}>Selected: {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)</div>}
+            <p className={styles.filePrompt}>
+              Click or drag a document here (PDF, Word, Excel, PNG, JPG)
+            </p>
+            {file && <p className={styles.fileName}>Attached: {file.name}</p>}
           </div>
         </div>
 
         <button type="submit" className={styles.submitBtn} disabled={loading}>
-          {loading ? 'Submitting Quote Request...' : 'Submit Quote Request'}
+          {loading ? 'Submitting Request...' : 'Submit Quotation Request'}
         </button>
       </form>
     </div>

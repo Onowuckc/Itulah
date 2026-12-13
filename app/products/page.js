@@ -3,23 +3,23 @@ import db from '@/lib/db';
 import ProductList from './ProductList';
 
 export const metadata = {
-  title: "Products & Services | Itulah Nigeria Limited",
-  description: "Browse the complete range of products offered by Itulah Nigeria Limited: Wild Octopus Liqueur, fine perfumes, body sprays, and PULS nutrition supplements.",
+  title: 'Products & Solutions',
+  description:
+    'Browse the official catalogue of Itulah Nigeria Limited: Mikraid beverages and spirits, fine fragrances and flavour oils, and PULS nutrition supplements.',
 };
 
 export const dynamic = 'force-dynamic';
 
 export default function ProductsPage() {
-  // Fetch initial products lists from SQLite on the server
   let initialProducts = [];
   try {
-    initialProducts = db.prepare('SELECT * FROM products ORDER BY name ASC').all();
+    initialProducts = db.prepare('SELECT * FROM products ORDER BY category ASC, id ASC').all();
   } catch (err) {
-    console.error("Database query failed on ProductsPage mount:", err);
+    console.error('Database query failed on ProductsPage mount:', err);
   }
 
   return (
-    <Suspense fallback={<div style={{ padding: '100px 0', textAlign: 'center', color: '#94a3b8' }}>Loading product catalog...</div>}>
+    <Suspense fallback={<div style={{ padding: '120px 24px', textAlign: 'center', color: 'var(--color-muted)' }}>Loading product catalogue...</div>}>
       <ProductList initialProducts={initialProducts} />
     </Suspense>
   );

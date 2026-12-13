@@ -1,0 +1,31 @@
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--color-gold-accessible);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background-color: var(--color-border);
+}
+
+.text {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dark {
+  color: var(--color-gold);
+}
+
+.dark::before,
+.dark::after {
+  background-color: var(--color-border-on-dark);
+}

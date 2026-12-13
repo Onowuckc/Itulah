@@ -1,243 +1,242 @@
-.aboutPage {
-  padding: 40px 0 100px;
+.section {
+  padding-block: var(--section-py);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.hero {
-  text-align: center;
-  padding: 80px 24px;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(25px) saturate(180%);
-  border-radius: var(--border-radius);
-  max-width: 1000px;
-  margin: 0 auto 60px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 240, 255, 0.15);
+.ivory {
+  background-color: var(--color-ivory);
 }
 
-.title {
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-top: 12px;
-  text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+.stone {
+  background-color: var(--color-stone);
 }
 
-.tagline {
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-cyan);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+.forest {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border-bottom-color: var(--color-border-on-dark);
 }
 
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* History block - Wrapped in high contrast dark glass card */
-.historyBlock {
+.historyGrid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 50px;
-  align-items: center;
-  margin-bottom: 80px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(25px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--border-radius);
-  padding: 40px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-  transition: var(--transition);
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
 }
 
-.historyBlock:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 30px rgba(251, 191, 36, 0.2);
+@media (min-width: 960px) {
+  .historyGrid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
 }
 
-.imageWrapper {
+.mediaColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mediaFrame {
   position: relative;
-  height: 420px;
-  border-radius: var(--border-radius);
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-alabaster);
+  border: 1px solid var(--color-border-strong);
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.historyText h2 {
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 700;
-  margin-bottom: 24px;
-  color: #ffffff;
-  text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+.mediaCaption {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  border-left: 2px solid var(--color-gold);
+  padding-left: 14px;
 }
 
-.historyText p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #cbd5e1;
-  margin-bottom: 20px;
-}
-
-/* Mission & Vision cards */
-.mvSection {
-  margin-bottom: 80px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-}
-
-.mvCard {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(25px) saturate(180%);
-  border-radius: var(--border-radius);
-  padding: 40px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-  transition: var(--transition);
-}
-
-.mvCard:hover {
-  transform: translateY(-6px);
-  border-color: var(--color-cyan);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 240, 255, 0.25);
-}
-
-.mvCard h3 {
-  font-family: var(--font-ui);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--color-accent);
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
-}
-
-.mvCard p {
-  font-size: 16px;
-  line-height: 1.7;
-  color: #cbd5e1;
-}
-
-/* Values section */
-.valuesSection {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(25px) saturate(180%);
-  border-radius: var(--border-radius);
-  padding: 60px 40px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 80px;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-}
-
-.valuesTitle {
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 40px;
-  text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-}
-
-.valuesGrid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+.narrative {
+  display: flex;
+  flex-direction: column;
   gap: 20px;
 }
 
-.valueCard {
-  background: rgba(8, 12, 20, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 24px 15px;
-  transition: var(--transition);
+.narrative h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  color: var(--color-forest);
+  margin-bottom: 8px;
 }
 
-.valueCard:hover {
-  background: rgba(251, 191, 36, 0.12);
-  border-color: var(--color-accent);
-  transform: translateY(-4px);
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+.narrative p {
+  font-size: 1.025rem;
+  line-height: 1.82;
+  color: var(--color-charcoal);
 }
 
-.valueName {
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 15px;
-  color: #ffffff;
+/* Vision & Mission */
+.mvGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
 }
 
-/* Our Belief */
-.beliefSection {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 40px;
-  border-left: 4px solid var(--color-accent);
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(25px);
-  border-radius: 0 16px 16px 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left-width: 4px;
-  border-left-color: var(--color-accent);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-}
-
-.beliefTitle {
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--color-accent);
-  margin-bottom: 16px;
-}
-
-.beliefText {
-  font-family: var(--font-display);
-  font-size: 24px;
-  line-height: 1.6;
-  font-style: italic;
-  color: #f1f5f9;
-}
-
-@media (max-width: 900px) {
-  .historyBlock {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 30px;
+@media (min-width: 768px) {
+  .mvGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .mvSection {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
+}
+
+.mvCard {
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-strong);
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mvCard h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  color: var(--color-forest);
+}
+
+.mvCard p {
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--color-charcoal);
+}
+
+/* Core Values */
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  margin-top: 40px;
+}
+
+@media (min-width: 640px) {
   .valuesGrid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .valueCard:last-child {
-    grid-column: span 2;
+}
+
+@media (min-width: 1080px) {
+  .valuesGrid {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 
-@media (max-width: 576px) {
-  .title {
-    font-size: 36px;
+.valueCell {
+  background-color: var(--color-alabaster);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.valueIndex {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-gold-accessible);
+}
+
+.valueTitle {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--color-forest);
+}
+
+/* Belief Quote */
+.beliefQuote {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.beliefQuote blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--color-ivory);
+}
+
+/* Milestones & Leadership */
+.milestoneList {
+  margin-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.milestoneRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .milestoneRow {
+    grid-template-columns: 240px 1fr;
+    gap: 36px;
   }
-  .valuesGrid {
-    grid-template-columns: 1fr;
-  }
-  .valueCard:last-child {
-    grid-column: span 1;
-  }
-  .valuesSection {
-    padding: 30px 20px;
-  }
+}
+
+.milestoneTime {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-accessible);
+  padding-top: 6px;
+}
+
+.milestoneBody h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+.milestoneBody p {
+  font-size: 0.9625rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+  max-width: 66ch;
+}
+
+.placeholderBox {
+  margin-top: 32px;
+  background-color: var(--color-alabaster);
+  border: 1px dashed var(--color-border-strong);
+  padding: clamp(24px, 3.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.placeholderTag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-accessible);
+}
+
+.placeholderBox h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.placeholderBox p {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+  max-width: 68ch;
 }

@@ -1,23 +1,38 @@
 import { Suspense } from 'react';
+import PageHeader from '@/components/ui/PageHeader';
+import Container from '@/components/ui/Container';
 import QuoteForm from './QuoteForm';
 import styles from './page.module.css';
 
 export const metadata = {
-  title: "Request a Quote | Itulah Nigeria Limited",
-  description: "Request a customized pricing quote for Itulah Nigeria Limited products: CCTV camera grid designs, Abus hardware lock orders, fine fragrances supplies, or bulk beverages.",
+  title: 'Request a Quote',
+  description:
+    'Request a formal commercial quotation from Itulah Nigeria Limited for Mikraid beverages, fragrance & flavour oils, or PULS active nutrition.',
 };
 
 export default function QuotePage() {
   return (
-    <div className={styles.container}>
-      <div className={styles.titleSection}>
-        <h1 className={styles.title}>Request a Quote / Enquiry</h1>
-        <p className={styles.subtitle}>Submit your drawings, floorplans, or specifications for a detailed assessment</p>
-      </div>
+    <div>
+      <PageHeader
+        eyebrow="Commercial Desk"
+        title="Request a Corporate Quote"
+        subtitle="Submit your product requirements, wholesale carton volumes, or specification documents for a tailored commercial response."
+        breadcrumbLabel="Request a Quote"
+      />
 
-      <Suspense fallback={<div style={{ padding: '40px 0', textAlign: 'center', color: '#94a3b8' }}>Loading form elements...</div>}>
-        <QuoteForm />
-      </Suspense>
+      <section className={styles.section}>
+        <Container size="narrow">
+          <Suspense
+            fallback={
+              <div style={{ padding: '48px 0', textAlign: 'center', color: 'var(--color-muted)' }}>
+                Loading quotation form...
+              </div>
+            }
+          >
+            <QuoteForm />
+          </Suspense>
+        </Container>
+      </section>
     </div>
   );
 }

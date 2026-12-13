@@ -1,9 +1,11 @@
-export default async function sitemap() {
+export default function sitemap() {
   const baseUrl = 'https://www.itulahng.com';
 
   const staticRoutes = [
     '',
     '/about',
+    '/businesses',
+    '/capabilities',
     '/products',
     '/gallery',
     '/blog',
@@ -15,10 +17,9 @@ export default async function sitemap() {
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
     changeFrequency: 'weekly',
-    priority: route === '' ? 1.0 : 0.8,
+    priority: route === '' ? 1.0 : 0.85,
   }));
 
-  // Dynamic product categories & keywords for SEO
   const productCategories = [
     '?cat=beverages',
     '?cat=fragrance',
