@@ -1,5 +1,10 @@
+import db from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+
 export default function sitemap() {
   const baseUrl = 'https://www.itulahng.com';
+  const lastModified = new Date();
 
   const staticRoutes = [
     '',
@@ -15,21 +20,25 @@ export default function sitemap() {
     '/terms',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: 'weekly',
+    lastModified,
+    changeFrequency: route === '/blog' ? 'weekly' : 'monthly',
     priority: route === '' ? 1.0 : 0.85,
   }));
 
-  const productCategories = [
-    '?cat=beverages',
-    '?cat=fragrance',
-    '?cat=nutrition',
-  ].map((cat) => ({
-    url: `${baseUrl}/products${cat}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: 'weekly',
-    priority: 0.9,
-  }));
+  let postRoutes = [];
+  try {
+    postRoutes = db
+      .prepare('SELECT slug FROM blogs ORDER BY id DESC')
+      .all()
+      .map((post) => ({
+        url: `${baseUrl}/blog/${post.slug}`,
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      }));
+  } catch (err) {
+    console.error('Unable to include blog posts in sitemap:', err);
+  }
 
-  return [...staticRoutes, ...productCategories];
+  return [...staticRoutes, ...postRoutes];
 }

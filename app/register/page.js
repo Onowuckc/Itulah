@@ -58,7 +58,7 @@ function RegisterContent() {
       <div className={styles.container}>
         <div className={styles.card}>
           <div className={styles.icon}>🔒</div>
-          <h2>Customer Authentication Off</h2>
+          <h1 className={styles.title}>Customer Authentication Off</h1>
           <p>Customer registration is currently turned off by administrator discretion.</p>
           <Link href="/products" className={styles.btn}>Return to Showcase</Link>
         </div>
@@ -76,8 +76,9 @@ function RegisterContent() {
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.field}>
-            <label>Full Name *</label>
+            <label htmlFor="reg-name">Full Name *</label>
             <input
+              id="reg-name"
               type="text"
               name="name"
               required
@@ -88,8 +89,9 @@ function RegisterContent() {
           </div>
 
           <div className={styles.field}>
-            <label>Email Address *</label>
+            <label htmlFor="reg-email">Email Address *</label>
             <input
+              id="reg-email"
               type="email"
               name="email"
               required
@@ -100,8 +102,9 @@ function RegisterContent() {
           </div>
 
           <div className={styles.field}>
-            <label>Password *</label>
+            <label htmlFor="reg-password">Password *</label>
             <input
+              id="reg-password"
               type="password"
               name="password"
               required
@@ -112,8 +115,9 @@ function RegisterContent() {
           </div>
 
           <div className={styles.field}>
-            <label>Phone Number</label>
+            <label htmlFor="reg-phone">Phone Number</label>
             <input
+              id="reg-phone"
               type="tel"
               name="phone"
               value={formData.phone}
@@ -123,8 +127,9 @@ function RegisterContent() {
           </div>
 
           <div className={styles.field}>
-            <label>Default Shipping Address</label>
+            <label htmlFor="reg-address">Default Shipping Address</label>
             <input
+              id="reg-address"
               type="text"
               name="address"
               value={formData.address}

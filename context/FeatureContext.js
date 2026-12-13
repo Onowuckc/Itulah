@@ -30,6 +30,8 @@ export function FeatureProvider({ children }) {
   };
 
   useEffect(() => {
+    // Feature flags are read once on mount from the API.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchFlags();
   }, []);
 

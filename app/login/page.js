@@ -47,7 +47,7 @@ function LoginContent() {
       <div className={styles.container}>
         <div className={styles.card}>
           <div className={styles.icon}>🔒</div>
-          <h2>Customer Authentication Off</h2>
+          <h1 className={styles.title}>Customer Authentication Off</h1>
           <p>Customer accounts are currently locked by admin discretion.</p>
           <Link href="/products" className={styles.btn}>Return to Showcase</Link>
         </div>
@@ -71,8 +71,9 @@ function LoginContent() {
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.field}>
-            <label>Email Address</label>
+            <label htmlFor="login-email">Email Address</label>
             <input
+              id="login-email"
               type="email"
               required
               value={email}
@@ -82,8 +83,9 @@ function LoginContent() {
           </div>
 
           <div className={styles.field}>
-            <label>Password</label>
+            <label htmlFor="login-password">Password</label>
             <input
+              id="login-password"
               type="password"
               required
               value={password}
@@ -98,7 +100,7 @@ function LoginContent() {
         </form>
 
         <div className={styles.footerLink}>
-          Don't have an account yet? <Link href={`/register${redirectParam ? `?redirect=${encodeURIComponent(redirectParam)}` : ''}`}>Create Account</Link>
+          Don&apos;t have an account yet? <Link href={`/register${redirectParam ? `?redirect=${encodeURIComponent(redirectParam)}` : ''}`}>Create Account</Link>
         </div>
       </div>
     </div>

@@ -3,16 +3,17 @@
 import { useState } from 'react';
 import styles from './page.module.css';
 
-export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    productType: 'General Enquiry',
-    subject: '',
-    message: '',
-  });
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  phone: '',
+  productType: 'General Enquiry',
+  subject: '',
+  message: '',
+};
 
+export default function ContactForm() {
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
 
@@ -29,7 +30,10 @@ export default function ContactForm() {
     const cleanMessage = formData.message.trim();
 
     if (!cleanName || !cleanEmail || !cleanMessage) {
-      setStatus({ type: 'error', message: 'Please complete your name, email address, and message.' });
+      setStatus({
+        type: 'error',
+        message: 'Please complete your name, email address and message.',
+      });
       return;
     }
 
@@ -59,16 +63,10 @@ export default function ContactForm() {
       if (res.ok) {
         setStatus({
           type: 'success',
-          message: 'Thank you. Your enquiry has been received by our Lagos head office and we will respond promptly.',
+          message:
+            'Thank you. Your enquiry has been received by our Lagos head office and we will respond promptly.',
         });
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          productType: 'General Enquiry',
-          subject: '',
-          message: '',
-        });
+        setFormData(EMPTY_FORM);
       } else {
         setStatus({
           type: 'error',
@@ -88,10 +86,13 @@ export default function ContactForm() {
 
   return (
     <div className={styles.formCard}>
-      <h2 className={styles.formHeading}>Send a Corporate Enquiry</h2>
-      <p className={styles.formSub}>
-        Direct communications are routed to our head office team at Info@itulahng.com.
-      </p>
+      <div className={styles.formHead}>
+        <span className="eyebrow">Send an enquiry</span>
+        <h2 className={styles.formHeading}>How can we help?</h2>
+        <p className={styles.formSub}>
+          Complete the form and your message will be routed directly to our head office team.
+        </p>
+      </div>
 
       <form onSubmit={handleSubmit} noValidate>
         {status.type === 'success' && (
@@ -108,7 +109,7 @@ export default function ContactForm() {
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
             <label className={styles.label} htmlFor="contact-name">
-              Full Name / Organization *
+              Full name or organisation <span className={styles.required}>*</span>
             </label>
             <input
               type="text"
@@ -116,6 +117,7 @@ export default function ContactForm() {
               name="name"
               className={styles.input}
               required
+              autoComplete="name"
               value={formData.name}
               onChange={handleChange}
               placeholder="Your name or company"
@@ -124,7 +126,7 @@ export default function ContactForm() {
 
           <div className={styles.formGroup}>
             <label className={styles.label} htmlFor="contact-email">
-              Email Address *
+              Email address <span className={styles.required}>*</span>
             </label>
             <input
               type="email"
@@ -132,6 +134,7 @@ export default function ContactForm() {
               name="email"
               className={styles.input}
               required
+              autoComplete="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="name@company.com"
@@ -149,6 +152,7 @@ export default function ContactForm() {
               id="contact-phone"
               name="phone"
               className={styles.input}
+              autoComplete="tel"
               value={formData.phone}
               onChange={handleChange}
               placeholder="+234 ..."
@@ -157,7 +161,7 @@ export default function ContactForm() {
 
           <div className={styles.formGroup}>
             <label className={styles.label} htmlFor="contact-division">
-              Business Division
+              Business division
             </label>
             <select
               id="contact-division"
@@ -166,24 +170,23 @@ export default function ContactForm() {
               value={formData.productType}
               onChange={handleChange}
             >
-              <option value="General Enquiry">General Corporate Enquiry</option>
-              <option value="Beverages & Spirits">Beverages &amp; Spirits (Mikraid)</option>
-              <option value="Fragrances & Personal Care">Flavours &amp; Fragrances</option>
-              <option value="PULS Nutrition">Sports &amp; Active Nutrition (PULS)</option>
+              <option value="General Enquiry">General corporate enquiry</option>
+              <option value="Beverages & Spirits">Beverages &amp; spirits (Mikraid)</option>
+              <option value="Fragrances & Personal Care">Flavours &amp; fragrances</option>
+              <option value="PULS Nutrition">Sports &amp; active nutrition (PULS)</option>
             </select>
           </div>
         </div>
 
         <div className={styles.formGroup}>
           <label className={styles.label} htmlFor="contact-subject">
-            Subject *
+            Subject
           </label>
           <input
             type="text"
             id="contact-subject"
             name="subject"
             className={styles.input}
-            required
             value={formData.subject}
             onChange={handleChange}
             placeholder="Subject of your enquiry"
@@ -192,7 +195,7 @@ export default function ContactForm() {
 
         <div className={styles.formGroup}>
           <label className={styles.label} htmlFor="contact-message">
-            Message *
+            Message <span className={styles.required}>*</span>
           </label>
           <textarea
             id="contact-message"
@@ -201,13 +204,20 @@ export default function ContactForm() {
             required
             value={formData.message}
             onChange={handleChange}
-            placeholder="Share details of your business enquiry, wholesale volume, or partnership interest..."
+            placeholder="Share details of your enquiry, required volumes or partnership interest..."
           />
         </div>
 
-        <button type="submit" className={styles.submitBtn} disabled={loading}>
-          {loading ? 'Sending Enquiry...' : 'Submit Enquiry'}
-        </button>
+        <div className={styles.submitRow}>
+          <button type="submit" className={styles.submitBtn} disabled={loading}>
+            <span>{loading ? 'Sending enquiry' : 'Submit enquiry'}</span>
+            <span aria-hidden="true">{loading ? '…' : '\u2192'}</span>
+          </button>
+          <p className={styles.formNote}>
+            Required fields are marked <span aria-hidden="true">*</span>
+            <span className="u-sr-only">with an asterisk</span>.
+          </p>
+        </div>
       </form>
     </div>
   );

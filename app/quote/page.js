@@ -8,6 +8,9 @@ export const metadata = {
   title: 'Request a Quote',
   description:
     'Request a formal commercial quotation from Itulah Nigeria Limited for Mikraid beverages, fragrance & flavour oils, or PULS active nutrition.',
+  alternates: {
+    canonical: 'https://www.itulahng.com/quote',
+  },
 };
 
 export default function QuotePage() {

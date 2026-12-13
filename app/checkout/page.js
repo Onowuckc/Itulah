@@ -33,19 +33,19 @@ export default function CheckoutPage() {
   const [errorMsg, setErrorMsg] = useState('');
 
   // Auto-fill from user profile if logged in
-  useEffect(() => {
-    if (user) {
-      setFormData((prev) => ({
-        ...prev,
-        name: user.name || prev.name,
-        email: user.email || prev.email,
-        phone: user.phone || prev.phone,
-        address: user.address || prev.address,
-        city: user.city || prev.city,
-        state: user.state || prev.state
-      }));
-    }
-  }, [user]);
+  const [prefilledFor, setPrefilledFor] = useState(null);
+  if (user && prefilledFor !== user.id) {
+    setPrefilledFor(user.id);
+    setFormData((prev) => ({
+      ...prev,
+      name: user.name || prev.name,
+      email: user.email || prev.email,
+      phone: user.phone || prev.phone,
+      address: user.address || prev.address,
+      city: user.city || prev.city,
+      state: user.state || prev.state
+    }));
+  }
 
   const deliveryFee = 3500;
   const grandTotal = subtotal + deliveryFee;
@@ -115,7 +115,7 @@ export default function CheckoutPage() {
       <div className={styles.disabledContainer}>
         <div className={styles.disabledCard}>
           <div className={styles.disabledIcon}>🔒</div>
-          <h2>E-Commerce Checkout Not Active</h2>
+          <h1 className={styles.disabledTitle}>E-Commerce Checkout Not Active</h1>
           <p>Online checkout is currently locked by the administrator. Please submit a direct quote request for your items.</p>
           <Link href="/quote" className={styles.quoteRedirectBtn}>
             Proceed to Quote Request
@@ -200,8 +200,9 @@ export default function CheckoutPage() {
 
             <div className={styles.inputGrid}>
               <div className={styles.inputField}>
-                <label>Full Name *</label>
+                <label htmlFor="co-name">Full Name *</label>
                 <input
+                  id="co-name"
                   type="text"
                   name="name"
                   required
@@ -212,8 +213,9 @@ export default function CheckoutPage() {
               </div>
 
               <div className={styles.inputField}>
-                <label>Email Address *</label>
+                <label htmlFor="co-email">Email Address *</label>
                 <input
+                  id="co-email"
                   type="email"
                   name="email"
                   required
@@ -226,8 +228,9 @@ export default function CheckoutPage() {
 
             <div className={styles.inputGrid}>
               <div className={styles.inputField}>
-                <label>Phone Number *</label>
+                <label htmlFor="co-phone">Phone Number *</label>
                 <input
+                  id="co-phone"
                   type="tel"
                   name="phone"
                   required
@@ -238,8 +241,8 @@ export default function CheckoutPage() {
               </div>
 
               <div className={styles.inputField}>
-                <label>State / Region *</label>
-                <select name="state" value={formData.state} onChange={handleChange}>
+                <label htmlFor="co-state">State / Region *</label>
+                <select id="co-state" name="state" value={formData.state} onChange={handleChange}>
                   <option value="Lagos State">Lagos State</option>
                   <option value="Abuja FCT">Abuja FCT</option>
                   <option value="Rivers State">Rivers State</option>
@@ -250,8 +253,9 @@ export default function CheckoutPage() {
             </div>
 
             <div className={styles.inputField} style={{ marginTop: '16px' }}>
-              <label>Delivery Address *</label>
+              <label htmlFor="co-address">Delivery Address *</label>
               <textarea
+                id="co-address"
                 name="address"
                 required
                 rows={3}
@@ -316,7 +320,7 @@ export default function CheckoutPage() {
                 <p>Bank: Guaranty Trust Bank (GTB)</p>
                 <p>Account Name: Itulah Nigeria Limited</p>
                 <p>Account Number: 0123456789</p>
-                <p style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
+                <p className={styles.bankNote}>
                   Use your order number as payment reference upon order placement.
                 </p>
               </div>
@@ -326,8 +330,9 @@ export default function CheckoutPage() {
             {formData.paymentMethod === 'Card' && (
               <div className={styles.cardSimulator}>
                 <div className={styles.inputField}>
-                  <label>Card Number</label>
+                  <label htmlFor="co-card">Card Number</label>
                   <input
+                    id="co-card"
                     type="text"
                     name="cardNumber"
                     value={formData.cardNumber}
@@ -336,12 +341,12 @@ export default function CheckoutPage() {
                 </div>
                 <div className={styles.inputGrid} style={{ marginTop: '12px' }}>
                   <div className={styles.inputField}>
-                    <label>Expiry Date</label>
-                    <input type="text" name="cardExp" value={formData.cardExp} onChange={handleChange} />
+                    <label htmlFor="co-exp">Expiry Date</label>
+                    <input id="co-exp" type="text" name="cardExp" value={formData.cardExp} onChange={handleChange} />
                   </div>
                   <div className={styles.inputField}>
-                    <label>CVV Security Code</label>
-                    <input type="text" name="cardCvv" value={formData.cardCvv} onChange={handleChange} />
+                    <label htmlFor="co-cvv">CVV Security Code</label>
+                    <input id="co-cvv" type="text" name="cardCvv" value={formData.cardCvv} onChange={handleChange} />
                   </div>
                 </div>
               </div>

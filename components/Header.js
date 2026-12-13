@@ -49,6 +49,7 @@ export default function Header() {
   const { user } = useAuth();
 
   const businessRef = useRef(null);
+  const drawerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
 
@@ -69,27 +70,49 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
     setIsMenuOpen(false);
     setIsBusinessOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') closeMenu();
+      if (event.key === 'Escape') {
+        closeMenu();
+        return;
+      }
+
+      if (event.key === 'Tab' && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.addEventListener('keydown', onKeyDown);
     document.body.style.overflow = 'hidden';
+    const triggerButton = menuButtonRef.current;
     const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 80);
 
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
       window.clearTimeout(focusTimer);
-      menuButtonRef.current?.focus();
+      triggerButton?.focus();
     };
   }, [isMenuOpen]);
 
@@ -115,7 +138,7 @@ export default function Header() {
   }, [isBusinessOpen]);
 
   return (
-    <div className={styles.siteHeader}>
+    <>
       <div className={styles.utilityBar}>
         <div className={styles.utilityInner}>
           <span className={styles.utilityLocation}>
@@ -280,6 +303,7 @@ export default function Header() {
       />
 
       <aside
+        ref={drawerRef}
         id="mobile-navigation"
         className={`${styles.mobileDrawer} ${isMenuOpen ? styles.mobileDrawerOpen : ''}`}
         role="dialog"
@@ -392,6 +416,6 @@ export default function Header() {
           </Link>
         </div>
       </aside>
-    </div>
+    </>
   );
 }

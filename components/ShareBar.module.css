@@ -1,47 +1,56 @@
 .shareBar {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 10px 20px;
+  max-width: 72ch;
+  margin-top: 32px;
   padding-top: 24px;
-  margin-top: 40px;
   border-top: 1px solid var(--color-border);
 }
 
 .label {
-  font-size: 0.75rem;
+  width: 100%;
+  font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-muted);
-  margin-right: 6px;
+  color: var(--color-gold-accessible);
+}
+
+@media (min-width: 640px) {
+  .label {
+    width: auto;
+    margin-right: 8px;
+  }
 }
 
 .action {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
   min-height: 40px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  background: none;
   color: var(--color-forest);
-  background-color: var(--color-alabaster);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: var(--transition);
-  text-decoration: none;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
 }
 
 .action:hover {
-  border-color: var(--color-forest);
-  background-color: var(--color-forest);
-  color: var(--color-ivory);
+  color: var(--color-gold-accessible);
+  border-color: var(--color-gold);
 }
 
 .copied {
-  background-color: var(--color-forest);
-  border-color: var(--color-forest);
-  color: var(--color-ivory);
+  color: var(--color-gold-accessible);
+  border-color: var(--color-gold);
 }

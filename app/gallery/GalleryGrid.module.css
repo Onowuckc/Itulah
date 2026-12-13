@@ -1,0 +1,373 @@
+/* --------------------------------------------------------------------------
+   Filters
+   -------------------------------------------------------------------------- */
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 22px;
+  margin-bottom: clamp(24px, 3vw, 38px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filterBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-charcoal);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.filterBtn:hover {
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.activeFilter {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.activeFilter:hover {
+  color: var(--color-ivory);
+}
+
+.countLabel {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Grid
+   -------------------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.imageFrame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-alabaster);
+  border: 1px solid var(--color-border);
+}
+
+.imageFrame img {
+  padding: clamp(16px, 2.4vw, 30px);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .imageFrame img {
+  transform: scale(1.04);
+}
+
+.imageContain {
+  background-color: var(--color-stone);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.cardCat {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-accessible);
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-forest);
+  transition: color var(--transition);
+}
+
+.card:hover .cardTitle {
+  color: var(--color-gold-accessible);
+}
+
+.archiveNote {
+  max-width: 760px;
+  margin-top: clamp(36px, 4vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.archiveNote p {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.archiveNote strong {
+  color: var(--color-forest);
+}
+
+/* --------------------------------------------------------------------------
+   Lightbox
+   -------------------------------------------------------------------------- */
+
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 4vw, 40px);
+  background-color: rgba(15, 33, 29, 0.9);
+}
+
+.lightboxDialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 1040px;
+  max-height: 92vh;
+  overflow: auto;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-gold);
+}
+
+.lightboxVisual {
+  position: relative;
+  min-height: 260px;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-alabaster);
+}
+
+.lightboxInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(24px, 3.5vw, 42px);
+}
+
+.lightboxTop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lightboxTitle {
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.lightboxDesc {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.lightboxActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.primaryAction {
+  background-color: var(--color-forest);
+  border: 1px solid var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.primaryAction:hover {
+  background-color: var(--color-forest-deep);
+}
+
+.secondaryAction {
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-forest);
+}
+
+.secondaryAction:hover {
+  border-color: var(--color-forest);
+}
+
+.lightboxControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.navGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-forest);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.navBtn:hover {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-forest);
+  border: 1px solid var(--color-gold);
+  color: var(--color-ivory);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: background-color var(--transition);
+}
+
+.closeBtn:hover {
+  background-color: var(--color-forest-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .imageFrame {
+    aspect-ratio: 1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cardWide {
+    grid-column: span 2;
+  }
+
+  .cardWide .imageFrame {
+    aspect-ratio: 2 / 1;
+  }
+
+  .cardWide .imageFrame img {
+    object-fit: cover !important;
+    padding: 0;
+  }
+}
+
+@media (min-width: 820px) {
+  .lightboxDialog {
+    grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+    overflow: hidden;
+  }
+
+  .lightboxVisual {
+    min-height: 420px;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .lightboxInfo {
+    overflow-y: auto;
+    max-height: 92vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .filterBtn {
+    flex: 1 1 calc(50% - 8px);
+    padding: 0 12px;
+    font-size: 0.6rem;
+  }
+}

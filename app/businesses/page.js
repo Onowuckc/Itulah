@@ -9,261 +9,373 @@ import styles from './page.module.css';
 export const metadata = {
   title: 'Our Businesses',
   description:
-    'Explore the operating business divisions of Itulah Nigeria Limited: Mikraid Beverages & Spirits, Flavours & Fragrances, and PULS Active Nutrition.',
+    'Three operating divisions of Itulah Nigeria Limited: Mikraid beverages and spirits, fine flavours and fragrances, and PULS active nutrition — sourced and distributed from Lagos.',
+  alternates: {
+    canonical: 'https://www.itulahng.com/businesses',
+  },
+  openGraph: {
+    title: 'Our Businesses | Itulah Nigeria Limited',
+    description:
+      'Explore the Mikraid beverage portfolio, fine fragrance and flavour supply, and PULS active nutrition distribution.',
+    url: 'https://www.itulahng.com/businesses',
+    images: [{ url: '/img/beverages/catalogue_cover.png' }],
+  },
 };
 
 export const dynamic = 'force-dynamic';
 
+const DIVISION_INDEX = [
+  {
+    id: 'beverages',
+    index: '01',
+    label: 'Mikraid Beverages',
+    title: 'Beverages & Spirits',
+    summary: 'Curated liqueurs and refined spirits supplied at carton level to trade, hospitality and retail.',
+  },
+  {
+    id: 'fragrances',
+    index: '02',
+    label: 'Aromatics & Personal Care',
+    title: 'Flavours & Fragrances',
+    summary: 'Fine fragrance oils, flavour essences and the Wendie and Frais body spray collections.',
+  },
+  {
+    id: 'nutrition',
+    index: '03',
+    label: 'PULS Nigeria',
+    title: 'Active Nutrition',
+    summary: 'Direct Nigerian distribution of whey proteins, mass gainers and training accessories.',
+  },
+];
+
+const FRAGRANCE_GROUPS = [
+  {
+    title: 'Fine fragrance & perfumery oils',
+    detail: 'Aromatic essences for perfumes, cosmetics, soaps and personal care lines.',
+  },
+  {
+    title: 'Flavour concentrates',
+    detail: 'Citrus, tropical and botanical flavour oils for beverages and confectionery.',
+  },
+  {
+    title: 'Wendie Collections',
+    detail: '100 ml perfume body sprays presented for supermarkets and modern retail.',
+  },
+  {
+    title: 'Frais Collections',
+    detail: '100 ml refreshing body sprays for everyday personal care.',
+  },
+];
+
+const NUTRITION_POINTS = [
+  'Whey protein complexes for recovery and daily nutrition',
+  'Mass gainers for strength and conditioning programmes',
+  'Pre-workout formulations for training performance',
+  'Branded shakers and hydration accessories',
+];
+
 export default function BusinessesPage() {
   let beverages = [];
-  let fragrances = [];
   let nutrition = [];
 
   try {
-    beverages = db.prepare('SELECT * FROM products WHERE category = ? ORDER BY id ASC').all('beverages');
-    fragrances = db.prepare('SELECT * FROM products WHERE category = ? ORDER BY id ASC').all('fragrance');
-    nutrition = db.prepare('SELECT * FROM products WHERE category = ? ORDER BY id ASC').all('nutrition');
+    beverages = db
+      .prepare('SELECT * FROM products WHERE category = ? ORDER BY id ASC')
+      .all('beverages');
+    nutrition = db
+      .prepare('SELECT * FROM products WHERE category = ? ORDER BY id ASC')
+      .all('nutrition');
   } catch (err) {
     console.error('Failed to load business portfolio products:', err);
   }
 
   return (
-    <div>
+    <div className={styles.page}>
       <PageHeader
         eyebrow="Business Portfolio"
         title="Our Businesses"
-        subtitle="Three complementary divisions serving Nigeria's commercial, industrial, hospitality, and retail sectors under one disciplined corporate standard."
+        subtitle="Three complementary divisions, each built on international sourcing standards and a close reading of Nigerian commercial and consumer markets."
         breadcrumbLabel="Our Businesses"
+        meta={['Beverages & spirits', 'Flavours & fragrances', 'Active nutrition']}
       />
 
-      {/* Portfolio Index Summary */}
-      <section className={`${styles.section} ${styles.stone}`}>
+      {/* Division index */}
+      <section className={styles.index} aria-label="Business divisions">
         <Container>
-          <div className={styles.overviewGrid}>
-            <a href="#beverages" className={styles.overviewCard}>
-              <span className={styles.overviewNum}>Division 01</span>
-              <h2>Beverages &amp; Spirits</h2>
-              <p>
-                Mikraid curated spirits and liqueurs ({beverages.length || 5} active SKUs), led by Wild Octopus Hibiscus Liqueur and Country Pride.
-              </p>
-            </a>
-            <a href="#fragrances" className={styles.overviewCard}>
-              <span className={styles.overviewNum}>Division 02</span>
-              <h2>Flavours &amp; Fragrances</h2>
-              <p>
-                Imported fine fragrance oils, food &amp; cosmetic flavour essences, and Wendie &amp; Frais body sprays ({fragrances.length || 14} catalogued lines).
-              </p>
-            </a>
-            <a href="#nutrition" className={styles.overviewCard}>
-              <span className={styles.overviewNum}>Division 03</span>
-              <h2>Sports &amp; Active Nutrition</h2>
-              <p>
-                Direct Nigerian distribution of PULS Nutrition whey proteins, mass gainers, pre-workouts, and athletic hydration gear.
-              </p>
-            </a>
-          </div>
+          <ol className={styles.indexGrid}>
+            {DIVISION_INDEX.map((division) => (
+              <li key={division.id}>
+                <a href={`#${division.id}`} className={styles.indexItem}>
+                  <span className={styles.indexNum}>{division.index}</span>
+                  <span className={styles.indexLabel}>{division.label}</span>
+                  <strong className={styles.indexTitle}>{division.title}</strong>
+                  <span className={styles.indexSummary}>{division.summary}</span>
+                  <span className={styles.indexLink}>
+                    View division <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
-      {/* Division 01: Beverages & Spirits */}
-      <section id="beverages" className={`${styles.section} ${styles.ivory}`}>
+      {/* 01 — Beverages */}
+      <section id="beverages" className={`${styles.division} ${styles.divisionIvory}`}>
         <Container>
-          <div className={styles.divisionBlock}>
-            <div className={styles.visualStage}>
-              <div className={styles.coverFrame}>
+          <div className={styles.divisionHead}>
+            <span className={styles.divisionIndex}>01 / Mikraid Beverages</span>
+            <h2>Beverages &amp; Spiced Spirits</h2>
+            <p>
+              A concise, considered portfolio of hibiscus liqueur and refined spirits, supplied to
+              wholesale trade, hospitality venues and retail partners. Every line is offered at
+              carton level with clear specifications.
+            </p>
+          </div>
+
+          <div className={styles.mediaSplit}>
+            <Reveal className={styles.mediaMain}>
+              <figure className={styles.coverFrame}>
                 <Image
                   src="/img/beverages/catalogue_cover.png"
-                  alt="Mikraid Beverage Catalogue — Wild Octopus and Country Pride"
+                  alt="Mikraid Beverage Catalogue featuring Wild Octopus and Country Pride"
                   fill
-                  sizes="(max-width: 980px) 100vw, 45vw"
+                  sizes="(max-width: 900px) 100vw, 58vw"
                   style={{ objectFit: 'cover' }}
+                  priority
                 />
-              </div>
-              <div className={styles.skuStrip}>
-                <div className={styles.skuThumb}>
-                  <Image src="/img/sku_001_wild_octopus_250ml_clean.png" alt="Wild Octopus 250ml" fill sizes="120px" style={{ objectFit: 'contain' }} />
-                </div>
-                <div className={styles.skuThumb}>
-                  <Image src="/img/sku_002_wild_octopus_750ml_clean.png" alt="Wild Octopus 750ml" fill sizes="120px" style={{ objectFit: 'contain' }} />
-                </div>
-                <div className={styles.skuThumb}>
-                  <Image src="/img/sku_003_country_pride_gin_clean.png" alt="Country Pride Gin" fill sizes="120px" style={{ objectFit: 'contain' }} />
-                </div>
-                <div className={styles.skuThumb}>
-                  <Image src="/img/sku_004_country_pride_whiskey_clean.png" alt="Country Pride Whiskey" fill sizes="120px" style={{ objectFit: 'contain' }} />
-                </div>
-                <div className={styles.skuThumb}>
-                  <Image src="/img/sku_005_country_pride_whiskey_cinnamon_clean.png" alt="Country Pride Whiskey Cinnamon" fill sizes="120px" style={{ objectFit: 'contain' }} />
-                </div>
-              </div>
+                <figcaption className={styles.frameCaption}>
+                  <span>Mikraid Beverage Catalogue</span>
+                  <span>Five SKUs &middot; 2026</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <div className={styles.skuRail}>
+              {[
+                { src: '/img/sku_001_wild_octopus_250ml_clean.png', label: 'Wild Octopus 250 ml' },
+                { src: '/img/sku_002_wild_octopus_750ml_clean.png', label: 'Wild Octopus 750 ml' },
+                { src: '/img/sku_003_country_pride_gin_clean.png', label: 'Country Pride Gin' },
+                { src: '/img/sku_004_country_pride_whiskey_clean.png', label: 'Country Pride Whiskey' },
+                { src: '/img/sku_005_country_pride_whiskey_cinnamon_clean.png', label: 'Cinnamon Whiskey' },
+              ].map((sku) => (
+                <figure key={sku.label} className={styles.railItem}>
+                  <div className={styles.railImage}>
+                    <Image
+                      src={sku.src}
+                      alt={sku.label}
+                      fill
+                      sizes="(max-width: 640px) 30vw, 12vw"
+                      style={{ objectFit: 'contain' }}
+                    />
+                  </div>
+                  <figcaption>{sku.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.dataBlock}>
+            <div className={styles.dataIntro}>
+              <span className="eyebrow">Trade Schedule</span>
+              <h3>Carton specifications &amp; pricing</h3>
+              <p>
+                Indicative carton pricing is listed below. For volume allocations, delivery
+                scheduling or trade terms, contact our Lagos commercial team.
+              </p>
             </div>
 
-            <Reveal>
-              <div className={styles.contentColumn}>
-                <span className="eyebrow">Division 01 &middot; Mikraid Beverages</span>
-                <h2>Beverages &amp; Curated Spirits</h2>
-                <p className={styles.lead}>
-                  Our beverage division delivers curated liqueurs and locally refined spirits across wholesale trade, hospitality venues, and retail distribution. Anchored by the October 2026 Mikraid Beverage Catalogue, the portfolio combines distinctive botanical formulations with reliable carton-level supply.
-                </p>
-
-                {beverages.length > 0 && (
-                  <table className={styles.skuTable}>
-                    <thead>
-                      <tr>
-                        <th>Product</th>
-                        <th>Specification</th>
-                        <th>Carton Price</th>
+            {beverages.length > 0 ? (
+              <div className={styles.tableWrap}>
+                <table className={styles.skuTable}>
+                  <caption className="u-sr-only">
+                    Mikraid beverage products with packaging and carton pricing
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Product</th>
+                      <th scope="col">Packaging</th>
+                      <th scope="col">Carton price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {beverages.map((item) => (
+                      <tr key={item.id}>
+                        <th scope="row">{item.name}</th>
+                        <td>{item.description?.split('.')[0]}</td>
+                        <td className={styles.priceCell}>
+                          {item.price ? `₦${item.price.toLocaleString('en-NG')}` : 'On request'}
+                        </td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      {beverages.map((item) => (
-                        <tr key={item.id}>
-                          <td><strong>{item.name}</strong></td>
-                          <td>{item.description?.split('.')[0]}</td>
-                          <td>{item.price ? `₦${item.price.toLocaleString()}` : 'On Request'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-
-                <div className={styles.actionsRow}>
-                  <Button href="/products?cat=beverages" variant="primary" arrow>
-                    Browse Beverage SKUs
-                  </Button>
-                  <Button href="/quote?product=Beverages%20%26%20Spirits%20Wholesale" variant="secondary">
-                    Wholesale Enquiry
-                  </Button>
-                  <a
-                    href="/brochure_beverages.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="eyebrow"
-                    style={{ paddingBlock: '12px' }}
-                  >
-                    Download Catalogue (PDF) &rarr;
-                  </a>
-                </div>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            </Reveal>
+            ) : (
+              <div className="editorial-placeholder-note">
+                <strong>Portfolio placeholder:</strong> Beverage lines will appear here once they
+                are published through the CMS.
+              </div>
+            )}
+
+            <div className={styles.actionRow}>
+              <Button href="/products?cat=beverages" variant="primary" arrow>
+                Browse beverage SKUs
+              </Button>
+              <Button href="/quote?product=Beverages%20%26%20Spirits%20Wholesale" variant="secondary">
+                Wholesale enquiry
+              </Button>
+              <a
+                href="/brochure_beverages.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.fileLink}
+              >
+                Download catalogue (PDF) <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Division 02: Flavours & Fragrances */}
-      <section id="fragrances" className={`${styles.section} ${styles.stone}`}>
+      {/* 02 — Fragrances */}
+      <section id="fragrances" className={`${styles.division} ${styles.divisionStone}`}>
         <Container>
-          <div className={styles.divisionBlock}>
-            <Reveal>
-              <div className={styles.contentColumn}>
-                <span className="eyebrow">Division 02 &middot; Aromatics &amp; Personal Care</span>
-                <h2>Flavours &amp; Fragrances</h2>
-                <p className={styles.lead}>
-                  Itulah Nigeria Limited imports and distributes fine fragrance oils, aromatic essences, and botanical flavour concentrates sourced from international fragrance houses—serving manufacturers across perfumery, cosmetics, soaps, personal care, beverages, and confectionery.
-                </p>
-                <p className={styles.lead}>
-                  In consumer personal care, the division also distributes the Wendie Collections and Frais Collections 100 ml perfume body spray lines across major supermarkets and retail outlets.
-                </p>
+          <div className={`${styles.divisionHead} ${styles.divisionHeadRight}`}>
+            <span className={styles.divisionIndex}>02 / Aromatics &amp; Personal Care</span>
+            <h2>Flavours &amp; Fragrances</h2>
+            <p>
+              Imported fine fragrance oils, aromatic essences and botanical flavour concentrates,
+              supplied to manufacturers across perfumery, cosmetics, soaps, personal care,
+              beverages and confectionery.
+            </p>
+          </div>
 
-                <ul className={styles.highlightsList}>
-                  <li>
-                    <span>Fine Fragrance &amp; Perfumery Oils (N&deg; 1 – 12)</span>
-                    <span>Cosmetics, Soaps &amp; Personal Care</span>
-                  </li>
-                  <li>
-                    <span>Citrus &amp; Tropical Flavour Oils</span>
-                    <span>Food, Beverage &amp; Confectionery</span>
-                  </li>
-                  <li>
-                    <span>Pure Botanical Extracts</span>
-                    <span>Healthcare &amp; Aromatherapy</span>
-                  </li>
-                  <li>
-                    <span>Wendie &amp; Frais Body Sprays</span>
-                    <span>100 ml Retail Collections</span>
-                  </li>
-                </ul>
-
-                <div className={styles.actionsRow}>
-                  <Button href="/products?cat=fragrance" variant="primary" arrow>
-                    View Fragrance Range
-                  </Button>
-                  <Button href="/quote?product=Flavours%20%26%20Fragrances%20Supply" variant="secondary">
-                    Request Samples / Quote
-                  </Button>
-                </div>
-              </div>
-            </Reveal>
-
-            <div className={styles.visualStage}>
-              <div className={styles.studioFrame}>
+          <div className={`${styles.mediaSplit} ${styles.mediaSplitReverse}`}>
+            <Reveal className={styles.mediaPair}>
+              <figure className={styles.stackFrame}>
                 <Image
                   src="/img/fragrance7.jpeg"
-                  alt="Frais Collections body spray studio presentation"
+                  alt="Frais Collections perfume body spray studio presentation"
                   fill
-                  sizes="(max-width: 980px) 100vw, 45vw"
+                  sizes="(max-width: 900px) 100vw, 30vw"
                   style={{ objectFit: 'cover' }}
                 />
-              </div>
-              <div className={styles.studioFrame} style={{ borderTop: '1px solid var(--color-border)' }}>
+              </figure>
+              <figure className={styles.stackFrame}>
                 <Image
                   src="/img/Fragrance2.jpeg"
-                  alt="Wendie Collections perfume body spray and retail pack"
+                  alt="Wendie Collections retail carton and body sprays"
                   fill
-                  sizes="(max-width: 980px) 100vw, 45vw"
+                  sizes="(max-width: 900px) 100vw, 30vw"
                   style={{ objectFit: 'cover' }}
                 />
+              </figure>
+            </Reveal>
+
+            <div className={styles.fragranceBody}>
+              <ol className={styles.rangeList}>
+                {FRAGRANCE_GROUPS.map((group, index) => (
+                  <li key={group.title}>
+                    <span className={styles.rangeNum}>0{index + 1}</span>
+                    <div>
+                      <h3>{group.title}</h3>
+                      <p>{group.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className={styles.actionRow}>
+                <Button href="/products?cat=fragrance" variant="primary" arrow>
+                  View fragrance range
+                </Button>
+                <Button href="/quote?product=Flavours%20%26%20Fragrances%20Supply" variant="secondary">
+                  Request samples
+                </Button>
               </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Division 03: PULS Active Nutrition */}
-      <section id="nutrition" className={`${styles.section} ${styles.ivory}`}>
+      {/* 03 — Nutrition */}
+      <section id="nutrition" className={`${styles.division} ${styles.divisionIvory}`}>
         <Container>
-          <div className={styles.divisionBlock}>
-            <div className={styles.visualStage}>
-              <div className={styles.nutritionStage}>
+          <div className={styles.divisionHead}>
+            <span className={styles.divisionIndex}>03 / PULS Nigeria</span>
+            <h2>Sports &amp; Active Nutrition</h2>
+            <p>
+              Direct Nigerian distribution of PULS Nutrition formulations for fitness retailers,
+              gyms and health-focused consumers — supported by branded training accessories.
+            </p>
+          </div>
+
+          <div className={styles.mediaSplit}>
+            <Reveal className={styles.nutritionMedia}>
+              <figure className={styles.nutritionFrame}>
                 <Image
                   src="/img/Nutrition.png"
-                  alt="PULS Nutrition whey protein, mass gainer, and pre-workout supplements"
+                  alt="PULS Nutrition whey protein, mass gainer and pre-workout range"
                   fill
-                  sizes="(max-width: 980px) 100vw, 45vw"
-                  style={{ objectFit: 'contain', padding: '12px' }}
+                  sizes="(max-width: 900px) 100vw, 52vw"
+                  style={{ objectFit: 'contain' }}
                 />
+              </figure>
+            </Reveal>
+
+            <div className={styles.nutritionBody}>
+              <ul className={styles.pointList}>
+                {NUTRITION_POINTS.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+
+              {nutrition.length > 0 && (
+                <div className={styles.priceList}>
+                  <span className={styles.priceHead}>Selected lines</span>
+                  {nutrition.map((item) => (
+                    <div key={item.id} className={styles.priceRow}>
+                      <span>{item.name}</span>
+                      <span>{item.price ? `₦${item.price.toLocaleString('en-NG')}` : 'On request'}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className={styles.actionRow}>
+                <Button href="/products?cat=nutrition" variant="primary" arrow>
+                  Explore nutrition line
+                </Button>
+                <Button href="/quote?product=PULS%20Nutrition%20Distribution" variant="secondary">
+                  Distribution enquiry
+                </Button>
               </div>
             </div>
+          </div>
+        </Container>
+      </section>
 
-            <Reveal>
-              <div className={styles.contentColumn}>
-                <span className="eyebrow">Division 03 &middot; PULS Nigeria</span>
-                <h2>Sports &amp; Active Nutrition</h2>
-                <p className={styles.lead}>
-                  Through direct Nigerian distribution of PULS Nutrition (@Pulsnutrition_nigeria), Itulah supports fitness retailers, gyms, and health-focused consumers with clean whey protein formulations, mass gainers, pre-workout powders, and branded hydration accessories.
-                </p>
-
-                {nutrition.length > 0 && (
-                  <ul className={styles.highlightsList}>
-                    {nutrition.map((item) => (
-                      <li key={item.id}>
-                        <span>{item.name}</span>
-                        <span>{item.price ? `₦${item.price.toLocaleString()}` : 'Quote on Request'}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className={styles.actionsRow}>
-                  <Button href="/products?cat=nutrition" variant="primary" arrow>
-                    Explore Nutrition Line
-                  </Button>
-                  <Button href="/quote?product=PULS%20Nutrition%20Distribution" variant="secondary">
-                    Distribution Enquiry
-                  </Button>
-                </div>
-              </div>
-            </Reveal>
+      {/* CTA */}
+      <section className={`${styles.cta} on-dark`}>
+        <Container>
+          <div className={styles.ctaInner}>
+            <div>
+              <span className="eyebrow eyebrow-light">Commercial Partnership</span>
+              <h2>Source with a single, accountable partner.</h2>
+              <p>
+                Our Lagos team coordinates specifications, quotations and delivery for beverage,
+                fragrance and nutrition requirements across Nigeria.
+              </p>
+            </div>
+            <div className={styles.ctaActions}>
+              <Button href="/contact" variant="ivory" arrow>
+                Contact our team
+              </Button>
+              <Button href="/quote" variant="outlineLight">
+                Request a quote
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

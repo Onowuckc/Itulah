@@ -10,21 +10,17 @@
 .header::after {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  width: min(38vw, 520px);
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(197, 164, 109, 0.09));
+  top: clamp(48px, 6vw, 80px);
+  right: var(--gutter);
+  width: clamp(56px, 8vw, 108px);
+  height: 1px;
+  background-color: var(--color-gold);
   pointer-events: none;
 }
 
 .dark {
   background-color: var(--color-forest);
   border-bottom-color: var(--color-border-on-dark);
-}
-
-.dark::after {
-  background: linear-gradient(90deg, transparent, rgba(197, 164, 109, 0.14));
 }
 
 .breadcrumb {

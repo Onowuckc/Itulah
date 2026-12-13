@@ -3,15 +3,31 @@ import Link from 'next/link';
 import db from '@/lib/db';
 import PageHeader from '@/components/ui/PageHeader';
 import Container from '@/components/ui/Container';
+import Button from '@/components/ui/Button';
 import styles from './page.module.css';
 
 export const metadata = {
   title: 'News & Insights',
   description:
-    'Corporate news, brand perspectives, and official articles from Itulah Nigeria Limited.',
+    'Corporate announcements, product background and perspectives from the Itulah Nigeria Limited brand and commercial teams.',
+  alternates: {
+    canonical: 'https://www.itulahng.com/blog',
+  },
+  openGraph: {
+    title: 'News & Insights | Itulah Nigeria Limited',
+    description:
+      'Corporate announcements and brand perspectives from Itulah Nigeria Limited.',
+    url: 'https://www.itulahng.com/blog',
+    images: [{ url: '/img/beverages/catalogue_cover.png' }],
+  },
 };
 
 export const dynamic = 'force-dynamic';
+
+function getSnippet(htmlContent = '', limit = 165) {
+  const text = htmlContent.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.length > limit ? `${text.substring(0, limit - 3)}...` : text;
+}
 
 export default function BlogPage() {
   let posts = [];
@@ -21,19 +37,14 @@ export default function BlogPage() {
     console.error('Database query failed on BlogPage mount:', err);
   }
 
-  const getSnippet = (htmlContent = '') => {
-    const text = htmlContent.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    return text.length > 165 ? `${text.substring(0, 162)}...` : text;
-  };
-
   const [featuredPost, ...otherPosts] = posts;
 
   return (
-    <div>
+    <div className={styles.page}>
       <PageHeader
         eyebrow="Publications"
-        title="News &amp; Insights"
-        subtitle="Official announcements, product perspectives, and insights from our brand and commercial teams."
+        title="News & Insights"
+        subtitle="Official announcements, product background and considered perspectives from our brand and commercial teams."
         breadcrumbLabel="News & Insights"
       />
 
@@ -41,71 +52,81 @@ export default function BlogPage() {
         <Container>
           {posts.length === 0 ? (
             <div className="editorial-placeholder-note">
-              No corporate articles are currently published. New articles published through the CMS portal will appear here automatically.
+              <strong>No articles yet:</strong> Corporate publications added through the CMS will
+              appear here automatically.
             </div>
           ) : (
             <>
               {featuredPost && (
-                <article className={styles.featuredArticle}>
-                  <div className={styles.featuredMedia}>
+                <article className={styles.featured}>
+                  <Link href={`/blog/${featuredPost.slug}`} className={styles.featuredMedia}>
                     <Image
                       src={featuredPost.imageUrl || '/img/logo.png'}
                       alt={featuredPost.title}
                       fill
-                      sizes="(max-width: 900px) 100vw, 45vw"
-                      style={{ objectFit: 'contain', padding: '16px' }}
+                      sizes="(max-width: 900px) 100vw, 52vw"
+                      style={{ objectFit: 'contain', padding: 'clamp(20px, 4vw, 48px)' }}
                       priority
                     />
-                  </div>
+                    <span className={styles.featuredTag}>Featured</span>
+                  </Link>
+
                   <div className={styles.featuredBody}>
                     <div className={styles.meta}>
-                      <span>Featured</span>
-                      <span aria-hidden="true">&middot;</span>
                       <span>{featuredPost.category || 'Corporate'}</span>
                       <span aria-hidden="true">&middot;</span>
                       <span>{featuredPost.date}</span>
+                      {featuredPost.author && (
+                        <>
+                          <span aria-hidden="true">&middot;</span>
+                          <span>By {featuredPost.author}</span>
+                        </>
+                      )}
                     </div>
-                    <h2 className={styles.featuredTitle}>{featuredPost.title}</h2>
-                    <p className={styles.cardDesc}>{getSnippet(featuredPost.content)}</p>
-                    {featuredPost.author && (
-                      <p style={{ fontSize: '0.85rem', color: 'var(--color-muted)' }}>
-                        By {featuredPost.author}
-                      </p>
-                    )}
-                    <Link href={`/blog/${featuredPost.slug}`} className={styles.readMore}>
-                      Read Article &rarr;
-                    </Link>
+
+                    <h2 className={styles.featuredTitle}>
+                      <Link href={`/blog/${featuredPost.slug}`}>{featuredPost.title}</Link>
+                    </h2>
+
+                    <p className={styles.featuredDesc}>
+                      {getSnippet(featuredPost.content, 240)}
+                    </p>
+
+                    <Button href={`/blog/${featuredPost.slug}`} variant="ghost" arrow>
+                      Read the article
+                    </Button>
                   </div>
                 </article>
               )}
 
               {otherPosts.length > 0 && (
-                <div className={styles.grid}>
-                  {otherPosts.map((post) => (
-                    <article key={post.id} className={styles.card}>
-                      <div className={styles.imageWrapper}>
-                        <Image
-                          src={post.imageUrl || '/img/logo.png'}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          style={{ objectFit: 'cover' }}
-                        />
-                      </div>
-                      <div className={styles.cardBody}>
-                        <div className={styles.meta}>
-                          <span>{post.category || 'Corporate'}</span>
-                          <span aria-hidden="true">&middot;</span>
-                          <span>{post.date}</span>
-                        </div>
-                        <h3 className={styles.cardTitle}>{post.title}</h3>
-                        <p className={styles.cardDesc}>{getSnippet(post.content)}</p>
-                        <Link href={`/blog/${post.slug}`} className={styles.readMore}>
-                          Read Article &rarr;
+                <div className={styles.archive}>
+                  <div className={styles.archiveHead}>
+                    <span className="eyebrow">Archive</span>
+                    <span className={styles.archiveCount}>
+                      {otherPosts.length} {otherPosts.length === 1 ? 'article' : 'articles'}
+                    </span>
+                  </div>
+
+                  <ul className={styles.postList}>
+                    {otherPosts.map((post) => (
+                      <li key={post.id}>
+                        <Link href={`/blog/${post.slug}`} className={styles.postRow}>
+                          <div className={styles.postMeta}>
+                            <span>{post.category || 'Corporate'}</span>
+                            <span>{post.date}</span>
+                          </div>
+                          <div className={styles.postCopy}>
+                            <h3>{post.title}</h3>
+                            <p>{getSnippet(post.content)}</p>
+                          </div>
+                          <span className={styles.postArrow} aria-hidden="true">
+                            &rarr;
+                          </span>
                         </Link>
-                      </div>
-                    </article>
-                  ))}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </>

@@ -6,6 +6,9 @@ export const metadata = {
   title: 'Products & Solutions',
   description:
     'Browse the official catalogue of Itulah Nigeria Limited: Mikraid beverages and spirits, fine fragrances and flavour oils, and PULS nutrition supplements.',
+  alternates: {
+    canonical: 'https://www.itulahng.com/products',
+  },
 };
 
 export const dynamic = 'force-dynamic';

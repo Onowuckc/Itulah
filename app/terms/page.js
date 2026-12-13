@@ -4,6 +4,9 @@ import Container from '@/components/ui/Container';
 export const metadata = {
   title: 'Terms of Service',
   description: 'Commercial Terms of Service for Itulah Nigeria Limited.',
+  alternates: {
+    canonical: 'https://www.itulahng.com/terms',
+  },
 };
 
 export default function TermsPage() {

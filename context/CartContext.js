@@ -14,6 +14,7 @@ export function CartProvider({ children }) {
     try {
       const savedCart = localStorage.getItem('itulah_cart');
       if (savedCart) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCart(JSON.parse(savedCart));
       }
     } catch (e) {}

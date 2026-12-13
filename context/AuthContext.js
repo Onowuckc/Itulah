@@ -25,6 +25,8 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
+    // Hydrate auth state from the session cookie on first mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchUser();
   }, []);
 

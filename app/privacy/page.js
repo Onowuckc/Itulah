@@ -4,6 +4,9 @@ import Container from '@/components/ui/Container';
 export const metadata = {
   title: 'Privacy Policy',
   description: 'Privacy Policy for Itulah Nigeria Limited.',
+  alternates: {
+    canonical: 'https://www.itulahng.com/privacy',
+  },
 };
 
 export default function PrivacyPage() {

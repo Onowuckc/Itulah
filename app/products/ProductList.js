@@ -87,13 +87,12 @@ export default function ProductList({ initialProducts }) {
               />
             </div>
 
-            <div className={styles.filterTabs} role="tablist" aria-label="Product divisions">
+            <div className={styles.filterTabs} role="group" aria-label="Product divisions">
               {categories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === cat.id}
+                  aria-pressed={selectedCategory === cat.id}
                   className={`${styles.tabButton} ${selectedCategory === cat.id ? styles.activeTab : ''}`}
                   onClick={() => setSelectedCategory(cat.id)}
                 >

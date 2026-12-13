@@ -40,22 +40,6 @@ export default function CustomerDashboardPage() {
     }
   }, [user, authLoading, router]);
 
-  // Load user data (orders, wishlist)
-  useEffect(() => {
-    if (user) {
-      setProfileForm({
-        name: user.name || '',
-        phone: user.phone || '',
-        address: user.address || '',
-        city: user.city || 'Lagos',
-        state: user.state || 'Lagos State',
-        newPassword: ''
-      });
-
-      fetchUserData();
-    }
-  }, [user]);
-
   const fetchUserData = async () => {
     setLoadingData(true);
     try {
@@ -78,6 +62,28 @@ export default function CustomerDashboardPage() {
       setLoadingData(false);
     }
   };
+
+  // Load user data (orders, wishlist) and sync profile fields
+  const [syncedUserId, setSyncedUserId] = useState(null);
+  if (user && syncedUserId !== user.id) {
+    setSyncedUserId(user.id);
+    setProfileForm({
+      name: user.name || '',
+      phone: user.phone || '',
+      address: user.address || '',
+      city: user.city || 'Lagos',
+      state: user.state || 'Lagos State',
+      newPassword: ''
+    });
+  }
+
+  useEffect(() => {
+    if (user) {
+      // Fetches orders and wishlist for the signed-in customer.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      fetchUserData();
+    }
+  }, [user]);
 
   const handleProfileSave = async (e) => {
     e.preventDefault();
@@ -120,7 +126,7 @@ export default function CustomerDashboardPage() {
       <div className={styles.container}>
         <div className={styles.lockedCard}>
           <div className={styles.lockedIcon}>🔒</div>
-          <h2>Customer Dashboard Off</h2>
+          <h1 className={styles.lockedTitle}>Customer Dashboard Off</h1>
           <p>Customer portal and account dashboard are currently locked under administrator discretion.</p>
           <Link href="/products" className={styles.btnPrimary}>Return to Showcase</Link>
         </div>
@@ -171,37 +177,47 @@ export default function CustomerDashboardPage() {
       {/* Main Layout Grid: Sidebar Tabs + Content */}
       <div className={styles.dashboardLayout}>
         {/* Navigation Sidebar */}
-        <aside className={styles.sidebarNav}>
-          <button
-            className={`${styles.navItem} ${activeTab === 'overview' ? styles.activeNavItem : ''}`}
-            onClick={() => setActiveTab('overview')}
-          >
-            📊 Overview & Metrics
-          </button>
-          <button
-            className={`${styles.navItem} ${activeTab === 'orders' ? styles.activeNavItem : ''}`}
-            onClick={() => setActiveTab('orders')}
-          >
-            📦 My Orders & Tracking ({orders.length})
-          </button>
-          {flags.feature_wishlist && (
+        <aside>
+          <nav aria-label="Account sections" className={styles.sidebarNav}>
             <button
-              className={`${styles.navItem} ${activeTab === 'wishlist' ? styles.activeNavItem : ''}`}
-              onClick={() => setActiveTab('wishlist')}
+              type="button"
+              aria-pressed={activeTab === 'overview'}
+              className={`${styles.navItem} ${activeTab === 'overview' ? styles.activeNavItem : ''}`}
+              onClick={() => setActiveTab('overview')}
             >
-              ❤️ Saved Wishlist ({wishlist.length})
+              📊 Overview & Metrics
             </button>
-          )}
-          <button
-            className={`${styles.navItem} ${activeTab === 'profile' ? styles.activeNavItem : ''}`}
-            onClick={() => setActiveTab('profile')}
-          >
-            ⚙️ Address & Profile Settings
-          </button>
+            <button
+              type="button"
+              aria-pressed={activeTab === 'orders'}
+              className={`${styles.navItem} ${activeTab === 'orders' ? styles.activeNavItem : ''}`}
+              onClick={() => setActiveTab('orders')}
+            >
+              📦 My Orders & Tracking ({orders.length})
+            </button>
+            {flags.feature_wishlist && (
+              <button
+                type="button"
+                aria-pressed={activeTab === 'wishlist'}
+                className={`${styles.navItem} ${activeTab === 'wishlist' ? styles.activeNavItem : ''}`}
+                onClick={() => setActiveTab('wishlist')}
+              >
+                ❤️ Saved Wishlist ({wishlist.length})
+              </button>
+            )}
+            <button
+              type="button"
+              aria-pressed={activeTab === 'profile'}
+              className={`${styles.navItem} ${activeTab === 'profile' ? styles.activeNavItem : ''}`}
+              onClick={() => setActiveTab('profile')}
+            >
+              ⚙️ Address & Profile Settings
+            </button>
+          </nav>
         </aside>
 
         {/* Tab Main Content */}
-        <main className={styles.mainContent}>
+        <div className={styles.mainContent}>
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
             <div className={styles.tabSection}>
@@ -228,7 +244,7 @@ export default function CustomerDashboardPage() {
                 <h3 className={styles.boxTitle}>Recent Orders</h3>
                 {orders.length === 0 ? (
                   <div className={styles.emptyState}>
-                    <p>You haven't placed any e-commerce orders yet.</p>
+                    <p>You haven&apos;t placed any e-commerce orders yet.</p>
                     <Link href="/products" className={styles.inlineBtn}>Browse Products</Link>
                   </div>
                 ) : (
@@ -335,7 +351,7 @@ export default function CustomerDashboardPage() {
 
                         {/* Items breakdown */}
                         <div className={styles.orderItemsBreakdown}>
-                          <h4 style={{ color: '#ffffff', marginBottom: '12px', fontSize: '14px' }}>Items Purchased:</h4>
+                          <h4 className={styles.orderItemsTitle}>Items Purchased:</h4>
                           {order.items?.map((item, idx) => (
                             <div key={idx} className={styles.orderItemRow}>
                               <div className={styles.orderItemThumb}>
@@ -354,8 +370,8 @@ export default function CustomerDashboardPage() {
 
                         <div className={styles.orderCardFooter}>
                           <div>
-                            <span style={{ color: '#94a3b8', fontSize: '13px' }}>Delivery Address: </span>
-                            <span style={{ color: '#cbd5e1', fontSize: '13px', fontWeight: '600' }}>
+                            <span className={styles.orderFooterLabel}>Delivery Address</span>
+                            <span className={styles.orderFooterValue}>
                               {order.shipping_address}, {order.city}, {order.state}
                             </span>
                           </div>
@@ -426,8 +442,9 @@ export default function CustomerDashboardPage() {
                 <form onSubmit={handleProfileSave} className={styles.profileForm}>
                   <div className={styles.inputGrid}>
                     <div className={styles.field}>
-                      <label>Full Name</label>
+                      <label htmlFor="acct-name">Full Name</label>
                       <input
+                        id="acct-name"
                         type="text"
                         value={profileForm.name}
                         onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
@@ -435,15 +452,16 @@ export default function CustomerDashboardPage() {
                       />
                     </div>
                     <div className={styles.field}>
-                      <label>Email Address (Account ID)</label>
-                      <input type="email" value={user.email} disabled className={styles.disabledInput} />
+                      <label htmlFor="acct-email">Email Address (Account ID)</label>
+                      <input id="acct-email" type="email" value={user.email} disabled className={styles.disabledInput} />
                     </div>
                   </div>
 
                   <div className={styles.inputGrid}>
                     <div className={styles.field}>
-                      <label>Phone Number</label>
+                      <label htmlFor="acct-phone">Phone Number</label>
                       <input
+                        id="acct-phone"
                         type="tel"
                         value={profileForm.phone}
                         onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
@@ -451,8 +469,9 @@ export default function CustomerDashboardPage() {
                       />
                     </div>
                     <div className={styles.field}>
-                      <label>State / Region</label>
+                      <label htmlFor="acct-state">State / Region</label>
                       <input
+                        id="acct-state"
                         type="text"
                         value={profileForm.state}
                         onChange={(e) => setProfileForm({ ...profileForm, state: e.target.value })}
@@ -461,8 +480,9 @@ export default function CustomerDashboardPage() {
                   </div>
 
                   <div className={styles.field}>
-                    <label>Default Shipping Address</label>
+                    <label htmlFor="acct-address">Default Shipping Address</label>
                     <textarea
+                      id="acct-address"
                       rows={3}
                       value={profileForm.address}
                       onChange={(e) => setProfileForm({ ...profileForm, address: e.target.value })}
@@ -471,8 +491,9 @@ export default function CustomerDashboardPage() {
                   </div>
 
                   <div className={styles.field}>
-                    <label>Change Password (Leave blank to keep current)</label>
+                    <label htmlFor="acct-password">Change Password (Leave blank to keep current)</label>
                     <input
+                      id="acct-password"
                       type="password"
                       value={profileForm.newPassword}
                       onChange={(e) => setProfileForm({ ...profileForm, newPassword: e.target.value })}
@@ -487,7 +508,7 @@ export default function CustomerDashboardPage() {
               </div>
             </div>
           )}
-        </main>
+        </div>
       </div>
     </div>
   );

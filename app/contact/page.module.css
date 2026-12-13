@@ -1,115 +1,147 @@
-.section {
-  padding-block: clamp(48px, 6vw, 88px);
+.page {
   background-color: var(--color-ivory);
 }
 
-.grid {
+.section {
+  padding: clamp(48px, 6vw, 88px) 0 var(--section-py);
+}
+
+.layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(32px, 5vw, 64px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 72px);
   align-items: start;
 }
 
-@media (min-width: 960px) {
-  .grid {
-    grid-template-columns: 0.9fr 1.1fr;
-  }
+/* --------------------------------------------------------------------------
+   Contact details
+   -------------------------------------------------------------------------- */
+
+.details {
+  min-width: 0;
 }
 
-.infoPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.detailsIntro h2 {
+  margin-top: 18px;
+  max-width: 12ch;
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
-.infoCard {
-  background-color: var(--color-alabaster);
-  border: 1px solid var(--color-border);
-  padding: 26px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.detailsIntro p {
+  max-width: 42ch;
+  margin-top: 18px;
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: var(--color-muted);
 }
 
-.infoLabel {
-  font-size: 0.7rem;
+.detailList {
+  margin-top: clamp(30px, 4vw, 44px);
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detailRow dt {
+  font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-gold-accessible);
 }
 
-.infoTitle {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  color: var(--color-forest);
-}
-
-.infoBody {
-  font-size: 0.95rem;
+.detailRow dd {
+  margin: 0;
+  font-size: 0.94rem;
   line-height: 1.7;
   color: var(--color-charcoal);
 }
 
-.infoBody a {
-  transition: color 0.25s ease;
+.detailRow dd a {
+  transition: color var(--transition);
 }
 
-.infoBody a:hover {
+.detailRow dd a:hover {
   color: var(--color-gold-accessible);
 }
 
 .quoteCallout {
+  margin-top: clamp(28px, 3.5vw, 40px);
+  padding: clamp(24px, 3vw, 34px);
   background-color: var(--color-forest);
   color: var(--color-ivory);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+}
+
+.calloutLabel {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
 }
 
 .quoteCallout h3 {
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
+  margin-top: 12px;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.14;
   color: var(--color-ivory);
 }
 
 .quoteCallout p {
-  font-size: 0.9125rem;
-  line-height: 1.65;
-  color: rgba(245, 240, 230, 0.8);
+  margin-top: 10px;
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: rgba(245, 240, 230, 0.68);
 }
 
-/* Form Block */
+.quoteCallout :global(.btn) {
+  margin-top: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Form
+   -------------------------------------------------------------------------- */
+
 .formCard {
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid var(--color-border);
   background-color: var(--color-alabaster);
-  border: 1px solid var(--color-border-strong);
-  padding: clamp(28px, 4vw, 48px);
+}
+
+.formHead {
+  margin-bottom: clamp(24px, 3vw, 34px);
 }
 
 .formHeading {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--color-forest);
-  margin-bottom: 8px;
+  margin-top: 14px;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
 
 .formSub {
-  font-size: 0.9375rem;
+  max-width: 46ch;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.65;
   color: var(--color-muted);
-  margin-bottom: 28px;
 }
 
 .formRow {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-@media (min-width: 640px) {
-  .formRow {
-    grid-template-columns: 1fr 1fr;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 18px;
 }
 
 .formGroup {
@@ -120,24 +152,35 @@
 }
 
 .label {
-  font-size: 0.72rem;
+  font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-forest);
+}
+
+.required {
+  color: var(--color-gold-accessible);
 }
 
 .input,
 .select,
 .textarea {
   width: 100%;
-  padding: 13px 15px;
-  background-color: var(--color-ivory);
+  padding: 13px 14px;
+  background-color: #ffffff;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  border-radius: 0;
+  font-size: 0.94rem;
   color: var(--color-charcoal);
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(90, 98, 93, 0.6);
 }
 
 .input:focus,
@@ -145,32 +188,44 @@
 .textarea:focus {
   outline: none;
   border-color: var(--color-forest);
-  background-color: #FFFFFF;
+  box-shadow: 0 0 0 1px var(--color-forest);
 }
 
 .textarea {
-  min-height: 150px;
+  min-height: 160px;
   resize: vertical;
 }
 
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 6px;
+}
+
 .submitBtn {
-  width: 100%;
-  min-height: 50px;
-  padding: 14px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 52px;
+  padding: 0 24px;
   background-color: var(--color-forest);
-  color: var(--color-ivory);
   border: 1px solid var(--color-forest);
-  border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  color: var(--color-ivory);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: var(--transition);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
 }
 
 .submitBtn:hover:not(:disabled) {
   background-color: var(--color-forest-deep);
+  border-color: var(--color-forest-deep);
 }
 
 .submitBtn:disabled {
@@ -178,50 +233,134 @@
   cursor: not-allowed;
 }
 
+.formNote {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
 .successMessage {
-  padding: 16px 18px;
   margin-bottom: 24px;
-  background-color: rgba(25, 51, 46, 0.08);
+  padding: 16px 18px;
   border-left: 3px solid var(--color-forest);
+  background-color: rgba(25, 51, 46, 0.07);
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--color-forest);
-  font-size: 0.9375rem;
 }
 
 .errorMessage {
-  padding: 16px 18px;
   margin-bottom: 24px;
-  background-color: rgba(153, 27, 27, 0.08);
+  padding: 16px 18px;
   border-left: 3px solid #991b1b;
+  background-color: rgba(153, 27, 27, 0.07);
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #7f1d1d;
-  font-size: 0.9375rem;
 }
 
-/* Map Section */
+/* --------------------------------------------------------------------------
+   Map
+   -------------------------------------------------------------------------- */
+
 .mapSection {
-  margin-top: clamp(48px, 6vw, 72px);
+  margin-top: clamp(48px, 6vw, 84px);
   border: 1px solid var(--color-border-strong);
   background-color: var(--color-alabaster);
 }
 
 .mapHeader {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 20px clamp(18px, 3vw, 28px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mapLabel {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-accessible);
 }
 
 .mapTitle {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
+  margin-top: 4px;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--color-forest);
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.mapLink:hover {
+  color: var(--color-gold-accessible);
+  border-color: var(--color-gold);
+}
+
+.mapFrameWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 460px;
+  background-color: var(--color-stone);
 }
 
 .mapFrame {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 400px;
+  height: 100%;
   border: 0;
   display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 620px) {
+  .formRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detailRow {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px;
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(48px, 6vw, 96px);
+  }
+
+  .details {
+    position: sticky;
+    top: calc(var(--header-height) + 32px);
+  }
+}
+
+@media (max-width: 480px) {
+  .submitBtn {
+    width: 100%;
+  }
 }
